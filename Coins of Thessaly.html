@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Νομίσματα της Θεσσαλίας — Από την Πόλη-Κράτος στον Μεσαίωνα</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-slate-deep: #12110f;
+      --bg-slate-card: #1b1916;
+      --bg-slate-elevated: #24211c;
+      --gold-accent: #d4af37;
+      --gold-soft: #e6cb73;
+      --silver-accent: #c8d0d8;
+      --bronze-accent: #b87333;
+      --papyrus-text: #f4efe6;
+      --papyrus-muted: #c2b9aa;
+      --border-museum: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-slate-deep);
+      color: var(--papyrus-text);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(184, 115, 51, 0.09) 0%, transparent 50%),
+        linear-gradient(180deg, #12110f 0%, #161411 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+    }
+
+    .font-academic {
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ομαλή κίνηση διαφανειών */
+    .slide-animate {
+      animation: museumSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes museumSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Λεπτές μπάρες κύλισης */
+    .museum-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .museum-scroll::-webkit-scrollbar-track {
+      background: #171512;
+    }
+    .museum-scroll::-webkit-scrollbar-thumb {
+      background: #473d2e;
+      border-radius: 999px;
+    }
+    .museum-scroll::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Διακοσμητική δακτυλιοειδής λάμψη νομίσματος */
+    .coin-stage {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(18, 17, 15, 0.96) 72%);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
+      min-height: 260px;
+    }
+
+    /* === Βιτρίνα κύριας εικόνας νομίσματος === */
+    .coin-hero-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 290px;
+      margin: 0 auto;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+    .coin-hero-img:hover {
+      transform: scale(1.02);
+    }
+
+    /* === Γκαλερί μικρογραφιών (όλες οι όψεις ορατές) === */
+    .coin-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+      gap: 0.5rem;
+    }
+    .coin-thumb {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem;
+      background: #0f0e0c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.6rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .coin-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .coin-thumb:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+    .coin-thumb--active {
+      border-color: #d4af37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+    }
+
+    /* === Λωρίδα αντιπροσωπευτικών νομισμάτων (εισαγωγή / σύνοψη) === */
+    .coin-strip {
+      display: flex;
+      gap: 0.85rem;
+      overflow-x: auto;
+      padding: 0.35rem 0.1rem 0.6rem;
+    }
+    .coin-strip-item {
+      flex: 0 0 auto;
+      width: 88px;
+      text-align: center;
+    }
+    .coin-strip-imgwrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.16), #0f0e0c 72%);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .coin-strip-imgwrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .coin-strip-item figcaption {
+      font-size: 10px;
+      line-height: 1.25;
+      color: #c2b9aa;
+      margin-top: 5px;
+    }
+    /* === Landscape Deck: ευρύχωρη διάταξη (χωρίς στρίμωγμα) === */
+    @media (min-width: 1100px) and (orientation: landscape) and (min-height: 600px) {
+      body:not(.presentation-mode) footer {
+        display: none;
+      }
+      body main#slideStage {
+        padding-top: 1rem;
+        padding-bottom: 1.5rem;
+      }
+      /* Μεγάλη εικόνα νομίσματος, με φυσικό ύψος ώστε να αναπνέει η σελίδα */
+      .coin-media-col .coin-hero-img {
+        width: 100%;
+        height: auto;
+        max-height: 56vh;
+        object-fit: contain;
+      }
+      /* Άνετη πυκνότητα κειμένου στις μεγάλες οθόνες */
+      .coin-text-col p { line-height: 1.8; }
+    }
+
+    /* === Presentation Mode: πλήρης 16:9 σκηνή με auto-scale === */
+    body.presentation-mode { background: #000; }
+    body.presentation-mode header,
+    body.presentation-mode footer,
+    body.presentation-mode #toastNotice,
+    body.presentation-mode #timelineDrawerOverlay { display: none !important; }
+    body.presentation-mode #presentationRoot {
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+    body.presentation-mode main#slideStage {
+      height: 100dvh;
+      width: 100vw;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    body.presentation-mode .slide-frame {
+      width: min(100vw, calc(100dvh * 16 / 9));
+      height: min(100dvh, calc(100vw * 9 / 16));
+      flex: none;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.85);
+    }
+    body.presentation-mode .slide-frame > .intro-wrap,
+    body.presentation-mode .slide-frame > .summary-wrap,
+    body.presentation-mode .slide-frame > .gallery-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    body.presentation-mode .slide-frame > .coin-article {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.presentation-mode .coin-article > .coin-head,
+    body.presentation-mode .coin-article > .coin-excavation {
+      flex: 0 0 auto;
+    }
+    body.presentation-mode .coin-article > .coin-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    body.presentation-mode .coin-grid > .coin-media-col {
+      min-height: 0;
+    }
+    body.presentation-mode .coin-grid > .coin-media-col > .coin-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    body.presentation-mode .coin-grid > .coin-text-col {
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 0.3rem;
+    }
+
+    /* Πλωτά χειριστήρια παρουσίασης */
+    #presentControls { display: none; }
+    body.presentation-mode #presentControls { display: flex; }
+
+    /* === Οριζόντια εκτύπωση / PDF === */
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      header, footer, #toastNotice, #presentControls,
+      #timelineDrawerOverlay, #progressBar { display: none !important; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: var(--bg-slate-deep) !important; }
+      .gallery-wrap figure { break-inside: avoid; page-break-inside: avoid; }
+    }
+
+    body.presentation-mode .coin-grid { grid-template-rows: minmax(0, 1fr); }
+    body.presentation-mode .coin-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-height: 0;
+    }
+    body.presentation-mode .coin-media-col > .coin-frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    body.presentation-mode .coin-media-col .coin-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    body.presentation-mode .coin-media-col .coin-hero-img {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d4af37] selection:text-[#12110f]">
+
+  <div id="presentationRoot" class="min-h-screen flex flex-col">
+    <!-- Κορυφαία Μπάρα Προόδου -->
+    <div class="w-full h-1 bg-[#24211c] fixed top-0 left-0 z-50">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-[#b87333] via-[#d4af37] to-[#f2d675] transition-all duration-300" style="width: 2.86%;"></div>
+    </div>
+
+    <!-- Μουσειακή Επικεφαλίδα & Χειριστήρια Παρουσίασης -->
+    <header class="sticky top-0 z-40 bg-[#12110f]/95 backdrop-blur-md border-b border-[#d4af37]/20">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Λογότυπο & Τίτλος -->
+          <div class="flex items-center gap-3 min-w-0">
+            <button
+              id="btnOpenDrawer"
+              type="button"
+              class="w-10 h-10 rounded-xl bg-[#1b1916] hover:bg-[#26231e] border border-[#d4af37]/35 text-[#d4af37] flex items-center justify-center transition cursor-pointer shrink-0"
+              title="Άνοιγμα Χρονολογικού Ευρετηρίου (Timeline Drawer)"
+              aria-label="Άνοιγμα Χρονολογικού Ευρετηρίου"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+              </svg>
+            </button>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#d4af37] font-semibold">
+                  Νομισματική &amp; Κοινωνική Ιστορία Θεσσαλίας
+                </span>
+              </div>
+              <h1 id="headerSlideTitle" class="font-display text-lg sm:text-xl font-bold text-[#f4efe6] truncate">
+                Το Νόμισμα ως Ιστορικό Αποτύπωμα της Θεσσαλίας
+              </h1>
+            </div>
+          </div>
+
+          <!-- Κεντρικά & Δεξιά Χειριστήρια -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Μαζική Φόρτωση Φακέλου Εικόνων (My research) -->
+            <label
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#24211c] hover:bg-[#2f2a22] text-[#e6cb73] border border-[#d4af37]/40 transition cursor-pointer flex items-center gap-2 shadow-sm"
+              title="Επιλέξτε τον φάκελο D:\CoinsSkotoussa\My research για αυτόματη σύνδεση όλων των εικόνων"
+            >
+              <svg class="w-4 h-4 text-[#d4af37] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+              <span id="folderLoadText">Φόρτωση Φακέλου Εικόνων (My research)</span>
+              <input
+                id="folderInput"
+                type="file"
+                webkitdirectory
+                directory
+                multiple
+                accept="image/*"
+                class="hidden"
+              />
+            </label>
+
+            <!-- Κουμπί Timeline Drawer -->
+            <button
+              id="btnTimelineDrawer"
+              type="button"
+              class="px-3 py-2 rounded-xl text-xs font-medium bg-[#1b1916] hover:bg-[#26231e] text-[#f4efe6] border border-white/15 transition cursor-pointer hidden sm:flex items-center gap-1.5"
+            >
+              <span>Χρονολόγιο</span>
+            </button>
+
+            <!-- Πλήρης Οθόνη -->
+            <button
+              id="btnFullscreen"
+              type="button"
+              class="p-2 rounded-xl bg-[#1b1916] hover:bg-[#26231e] text-[#c2b9aa] hover:text-[#d4af37] border border-white/15 transition cursor-pointer"
+              title="Έναρξη Παρουσίασης (Πλήρης Οθόνη 16:9)"
+              aria-label="Έναρξη Παρουσίασης"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+            </button>
+
+            <!-- Πλοήγηση Διαφανειών -->
+            <div class="flex items-center gap-1.5 pl-1">
+              <button
+                id="btnPrev"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#1b1916] hover:bg-[#26231e] text-[#f4efe6] border border-white/15 transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+              >
+                ← Προηγ.
+              </button>
+
+              <span id="slideBadge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#d4af37] text-[#12110f] tabular-nums">
+                1 / 35
+              </span>
+
+              <button
+                id="btnNext"
+                type="button"
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-[#d4af37] hover:bg-[#e5c14b] text-[#12110f] transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed shadow-sm"
+              >
+                Επόμενη →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Γρήγορη Γραμμή Ιστορικών Περιόδων -->
+        <div id="eraStrip" class="mt-2.5 pt-2 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto museum-scroll pb-1">
+          <!-- Συμπληρώνεται δυναμικά -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Ειδοποίηση (αντί alert) -->
+    <div id="toastNotice" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="rounded-2xl bg-[#24211c] border border-[#d4af37]/45 px-4 py-3 text-xs sm:text-sm text-[#f4efe6] flex items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-[#d4af37] shrink-0"></span>
+          <span id="toastText"></span>
+        </div>
+        <button id="btnCloseToast" type="button" class="text-xs font-semibold text-[#d4af37] hover:underline cursor-pointer shrink-0">
+          Κλείσιμο
+        </button>
+      </div>
+    </div>
+
+    <!-- Κύρια Περιοχή Διαφάνειας -->
+    <main id="slideStage" class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex flex-col justify-center">
+      <!-- Αποδίδεται δυναμικά η ενεργή διαφάνεια -->
+    </main>
+
+    <!-- Υποσέλιδο Παρουσίασης -->
+    <footer class="border-t border-white/10 bg-[#100f0d] py-3.5 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#c2b9aa]">
+        <div class="flex items-center gap-2">
+          <span class="text-[#d4af37] font-semibold">Ιστορική &amp; Νομισματική Τεκμηρίωση Θεσσαλίας</span>
+          <span>•</span>
+          <span>5ος αι. π.Χ. – 14ος αι. μ.Χ. (35 Διαφάνειες)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>Πλήκτρα: <kbd class="px-1.5 py-0.5 bg-[#1b1916] rounded border border-white/15">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#1b1916] rounded border border-white/15">→</kbd> ή <kbd class="px-1.5 py-0.5 bg-[#1b1916] rounded border border-white/15">Space</kbd></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Πλωτά Χειριστήρια Παρουσίασης (εμφανίζονται μόνο σε Presentation Mode) -->
+    <div id="presentControls" class="fixed left-1/2 -translate-x-1/2 bottom-4 z-[60] items-center gap-2 rounded-2xl bg-[#12110f]/90 border border-[#d4af37]/40 px-3 py-2 backdrop-blur-md shadow-2xl">
+      <button type="button" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1b1916] hover:bg-[#26231e] text-[#f4efe6] border border-white/15 cursor-pointer">←</button>
+      <span id="presentBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#d4af37] text-[#12110f] tabular-nums">1 / 35</span>
+      <button type="button" onclick="nextSlide()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#d4af37] hover:bg-[#e5c14b] text-[#12110f] cursor-pointer">→</button>
+      <span class="w-px h-5 bg-white/15 mx-1"></span>
+      <button type="button" onclick="exitPresentation()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#24211c] hover:bg-[#302b24] text-[#e6cb73] border border-[#d4af37]/40 cursor-pointer">Έξοδος ✕</button>
+    </div>
+  </div>
+
+  <!-- Πλευρικό Συρτάρι Χρονολογικού Ευρετηρίου (Timeline Drawer) -->
+  <div id="timelineDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <aside class="relative w-full max-w-md h-full bg-[#161411] border-r border-[#d4af37]/30 flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-[#d4af37] font-semibold">Ευρετήριο Διαφανειών</span>
+          <h2 class="font-display text-2xl font-bold text-[#f4efe6]">Χρονολογική Ακολουθία</h2>
+        </div>
+        <button
+          id="btnCloseDrawer"
+          type="button"
+          class="p-2 rounded-xl bg-[#24211c] hover:bg-[#302b24] text-[#f4efe6] border border-white/15 cursor-pointer"
+          aria-label="Κλείσιμο ευρετηρίου"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="drawerList" class="flex-1 overflow-y-auto museum-scroll p-4 space-y-2">
+        <!-- Λίστα 35 διαφανειών (μία καταχώριση ανά αρχική διαφάνεια) -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lightbox μεγέθυνσης εικόνων: ανοίγει και κλείνει στο ίδιο παράθυρο -->
+  <div
+    id="imgLightbox"
+    class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-8 cursor-zoom-out"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Μεγεθυμένη εικόνα"
+    tabindex="-1"
+    onclick="closeLightbox()"
+  >
+    <figure class="max-w-[96vw] max-h-full flex flex-col items-center gap-3 pointer-events-none">
+      <img
+        id="imgLightboxImg"
+        alt=""
+        decoding="async"
+        class="max-h-[82vh] max-w-[96vw] w-auto h-auto object-contain rounded-xl border border-[#d4af37]/40 shadow-2xl bg-black"
+      />
+      <figcaption class="text-center px-2">
+        <p id="imgLightboxCaption" class="text-sm sm:text-base font-semibold text-[#f4efe6]"></p>
+        <p class="mt-1 text-[11px] text-[#c2b9aa]">
+          Κλικ οπουδήποτε ή <kbd class="px-1.5 py-0.5 bg-[#1b1916] rounded border border-white/15">Esc</kbd> για επιστροφή στη διαφάνεια
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script>
+    /**
+     * 6 Μεγάλες Ιστορικές Περίοδοι της Θεσσαλίας
+     */
+    const HISTORICAL_ERAS = [
+      {
+        id: 'classical',
+        name: '1. Κλασική Εποχή',
+        years: '5ος – 4ος αι. π.Χ.',
+        color: '#c8d0d8',
+        description: 'Αυτόνομες θεσσαλικές πόλεις-κράτη, Αιγινητικός νομισματικός κανόνας, εμπόριο σιτηρών και ιπποτροφία.'
+      },
+      {
+        id: 'hellenistic',
+        name: '2. Ελληνιστική Εποχή',
+        years: '3ος – 1ος αι. π.Χ.',
+        color: '#d4af37',
+        description: 'Μακεδονική ηγεμονία, Δημητριάδα, Αιτωλικές συγκρούσεις και ανασυγκρότηση του Θεσσαλικού Κοινού.'
+      },
+      {
+        id: 'roman',
+        name: '3. Ρωμαϊκή Αυτοκρατορία',
+        years: '1ος αι. π.Χ. – 4ος αι. μ.Χ.',
+        color: '#b87333',
+        description: 'Μάχη των Φαρσάλων (48 π.Χ.), ενσωμάτωση στο ρωμαϊκό νομισματικό σύστημα και κωνσταντίνειες κοπές.'
+      },
+      {
+        id: 'protobyzantine',
+        name: '4. Πρωτοβυζαντινή Περίοδος',
+        years: '6ος αι. μ.Χ.',
+        color: '#e6cb73',
+        description: 'Αναστασιανή/Ιουστινιάνεια μεταρρύθμιση (φόλλις 40 νουμμίων) και ακμή των Φθιωτίδων Θηβών.'
+      },
+      {
+        id: 'middle-byzantine',
+        name: '5. Μεσοβυζαντινή Περίοδος',
+        years: '10ος – 12ος αι. μ.Χ.',
+        color: '#d98a4e',
+        description: 'Ανώνυμοι Φόλλεις (Τάξεις A–I), κρίση του 11ου αιώνα και νομισματική μεταρρύθμιση Αλεξίου Α΄ (1092 μ.Χ.).'
+      },
+      {
+        id: 'frankish',
+        name: '6. Λατινοκρατία / Φραγκοκρατία',
+        years: '13ος – 14ος αι. μ.Χ.',
+        color: '#9fb6c8',
+        description: 'Φράγκικο τορνέζιο, βενετικό χρυσό δουκάτο και μεσογειακά δίκτυα μετά το 1204 μ.Χ.'
+      }
+    ];
+
+    /**
+     * Οι 17 αρχικές διαφάνειες (→ 35 όψεις στο DECK) με αυστηρή χρονολογική διαδοχή και επιστημονική ακρίβεια
+     */
+    const SLIDES = [
+      {
+        slideNumber: 1,
+        type: 'intro',
+        eraId: 'all',
+        eraBadge: 'Εισαγωγική Διαφάνεια • Συνοπτικό Χρονολόγιο',
+        dateRange: '5ος αι. π.Χ. – 14ος αι. μ.Χ.',
+        title: 'Το Νόμισμα ως Ιστορικό Αποτύπωμα της Θεσσαλίας',
+        subtitle: 'Από την Πόλη-Κράτος στον Μεσαίωνα: Πολιτική Ιστορία, Οικονομία & Καθημερινοί Άνθρωποι',
+        leadText:
+          'Κάθε νόμισμα που έρχεται στο φως στις ανασκαφές της Θεσσαλίας —από το Πανθεσσαλικό Ιερό της Αθηνάς Ιτωνίας στη Φιλία Καρδίτσας και τα αστικά κέντρα της Λάρισας, των Φαρσάλων, της Σκοτούσσας, του Κραννώνος, των Φερών και της Τρίκκης, έως το λιμάνι της Δημητριάδος, τις παλαιοχριστιανικές βασιλικές των Φθιωτίδων Θηβών και τα μεσαιωνικά κάστρα— αποτελεί ένα αδιάψευστο τεκμήριο της ανθρώπινης ζωής.',
+        methodNote:
+          'Μεθοδολογική αρχή της παρουσίασης: Η αφήγηση ακολουθεί αυστηρή χρονολογική σειρά και συνδέει τη νομισματική τεχνική (κανόνες βάρους, μέταλλα, ονομαστικές αξίες) με τις ιστορικές συνθήκες της κοπής και τον τρόπο που οι απλοί κάτοικοι της Θεσσαλίας κράτησαν, αντάλλαξαν, αποταμίευσαν ή αφιέρωσαν αυτά τα νομίσματα.'
+      },
+      {
+        type: 'gallery',
+        eraId: 'all',
+        eraBadge: 'Ανασκαφές & Ευρήματα • Τεκμηρίωση',
+        dateRange: '5ος αι. π.Χ. – 14ος αι. μ.Χ.',
+        title: 'Ανασκαφικές Μαρτυρίες: Από το Χώμα στο Νόμισμα',
+        subtitle: 'Στρωματογραφία, θησαυροί και κεραμική: πώς τα νομίσματα φτάνουν στα χέρια των ερευνητών',
+        leadText:
+          'Κάθε νόμισμα της συλλογής προέρχεται από ένα ανασκαφικό πλαίσιο: μια τομή, ένα δάπεδο, έναν λάκκο θεμελίωσης ή έναν «θησαυρό» κρυμμένο σε αγγείο. Η στρωματογραφία και η συνύπαρξη με κεραμική, πλίνθους και λίθους επιτρέπουν τη χρονολόγηση, ενώ τα εργαλεία τεκμηρίωσης (πινέλα, κλίμακες, φωτογράφηση) διασφαλίζουν ότι κάθε εύρημα καταγράφεται πριν απομακρυνθεί.',
+        gallery: [
+          { file: 'exc_trenches_plain.jpg', label: 'Ανασκαφική τομή σε πεδινή θέση', caption: 'Ορθογώνια τομή με αποκαλυπτόμενους τοίχους και στρώματα κατοίκησης.' },
+          { file: 'exc_foundations.jpg', label: 'Θεμέλια κτηρίου και δάπεδο', caption: 'Η λιθοδομή και τα δάπεδα βοηθούν στη χρονολόγηση των οικοδομικών φάσεων.' },
+          { file: 'exc_pottery_trench.jpg', label: 'Κεραμική και ευρήματα σε τομή', caption: 'Όστρακα, μέταλλα και νομίσματα συνυπάρχουν στο ίδιο στρώμα.' },
+          { file: 'exc_hoard_pot.jpg', label: 'Νομισματικός θησαυρός σε αγγείο', caption: 'Πήλινο αγγείο με νομίσματα: απόκρυψη σε περίοδο κρίσης.' },
+          { file: 'exc_coins_pottery.jpg', label: 'Νομίσματα ανάμεσα σε κεραμική', caption: 'Η σύνθεση του ευρήματος τεκμηριώνει τη χρήση του χώρου.' },
+          { file: 'exc_coins_scattered.jpg', label: 'Νομίσματα με κλίμακα τεκμηρίωσης', caption: 'Φωτογράφηση και καταγραφή πριν από την απομάκρυνση.' },
+          { file: 'exc_hoard_brush.jpg', label: 'Καθαρισμός θησαυρού', caption: 'Πινέλο και κλίμακα: σταδιακή αποκάλυψη χωρίς απώλεια πληροφορίας.' },
+          { file: 'exc_hoard_wall.jpg', label: 'Εύρημα εντοιχισμένο σε λιθοδομή', caption: 'Νομίσματα κρυμμένα σε αρμό τοίχου ή κάτω από πλάκα.' },
+          { file: 'exc_brick_coins.jpg', label: 'Κάτω από πλίνθους', caption: 'Στρώμα καταστροφής με πλίνθους και νομίσματα σε επαφή.' }
+        ],
+        footnote: 'Οι εικόνες είναι ενδεικτικές αναπαραστάσεις ανασκαφικών συνθηκών και δεν απεικονίζουν συγκεκριμένα ευρήματα.'
+      },
+      {
+        type: 'gallery',
+        eraId: 'all',
+        eraBadge: 'Κοινωνία & Οικονομία • Καθημερινή Ζωή',
+        dateRange: '5ος αι. π.Χ. – 14ος αι. μ.Χ.',
+        title: 'Καθημερινή Ζωή & Νομισματοκοπία',
+        subtitle: 'Αγορά, εργαστήρια, στοά και αρτοποιείο: οι χώροι όπου το νόμισμα άλλαζε χέρια',
+        leadText:
+          'Το νόμισμα δεν ζούσε σε μουσείο: κυκλοφορούσε στην αγορά, στα εργαστήρια και στις στοές, όπου τραπεζίτες, γραφείς και τεχνίτες το ζύγιζαν, το έκοβαν και το αντάλλασσαν. Οι σκηνές αυτές αναπαριστούν χώρους και επαγγέλματα που στηρίζουν την οικονομία της Θεσσαλίας από την κλασική έως τη βυζαντινή εποχή.',
+        gallery: [
+          { file: 'life_market_street.jpg', label: 'Αγορά και εμπορικός δρόμος', caption: 'Πάγκοι, αγγεία και ζυγαριές: το καθημερινό εμπόριο.' },
+          { file: 'life_mint_workshop.jpg', label: 'Εργαστήριο νομισματοκοπίας', caption: 'Σφυρί, άκμονας και μήτρες για την κοπή νομισμάτων.' },
+          { file: 'life_horse_market.jpg', label: 'Αγορά ίππων', caption: 'Η Θεσσαλία φημιζόταν για το ιππικό της: τα άλογα ήταν εμπόρευμα αξίας.' },
+          { file: 'life_workshop_table.jpg', label: 'Εργαστήριο και συναλλαγή', caption: 'Τεχνίτες και έμποροι μπροστά στον πάγκο εργασίας.' },
+          { file: 'life_fountain.jpg', label: 'Κρήνη και υπαίθρια αγορά', caption: 'Σημείο συνάντησης και προμήθειας νερού μέσα στην πόλη.' },
+          { file: 'life_river_road.jpg', label: 'Δρόμος και ποτάμι', caption: 'Τα δίκτυα μεταφοράς συνέδεαν την πεδιάδα με τα λιμάνια.' },
+          { file: 'life_stoa_bankers.jpg', label: 'Στοά: τραπεζίτες', caption: 'Ανταλλαγή και ζύγιση νομισμάτων κάτω από τη στοά.' },
+          { file: 'life_stoa_clerks.jpg', label: 'Στοά: γραφείς', caption: 'Καταγραφή συναλλαγών και τήρηση λογαριασμών.' },
+          { file: 'life_bakery_market.jpg', label: 'Αρτοποιείο και παζάρι', caption: 'Το ψωμί και τα τρόφιμα ως καθημερινά αγαθά.' }
+        ],
+        footnote: 'Οι εικόνες είναι ενδεικτικές αναπαραστάσεις χώρων και δραστηριοτήτων της εποχής.'
+      },
+      {
+        slideNumber: 2,
+        type: 'coin',
+        eraId: 'classical',
+        eraBadge: 'Κλασική Εποχή • 5ος αι. π.Χ.',
+        dateRange: 'περ. 454–404 π.Χ.',
+        metalTag: 'Άργυρος • Αττικός Κανόνας (~17,20 γρ.)',
+        denomination: 'Τετράδραχμο (4 Δραχμές)',
+        title: 'Αθηναϊκό Αργυρό Τετράδραχμο (Κλασική «Γλαύκα»)',
+        subtitle: 'Το διεθνές νόμισμα του εμπορίου και του θεσσαλικού σιταριού',
+        images: [
+          { file: 'Αθηναϊκό_τετράδραχμο_στη_Θεσσαλία_e73670d3_2K.jpg', label: 'Αθηναϊκό Τετράδραχμο («Γλαύκα»)' }
+        ],
+        historyWhyHow:
+          'Μετά τους Περσικούς Πολέμους και τη μεταφορά του ταμείου της Δηλιακής Συμμαχίας στην Αθήνα (454 π.Χ.), η αθηναϊκή πολιτεία αξιοποίησε τα πλούσια αργυρωρυχεία του Λαυρίου για να κόψει μαζικά βαριά τετράδραχμα στον Αττικό νομισματικό κανόνα (~17,20 γραμμάρια καθαρού αργύρου). Ενώ οι θεσσαλικές πόλεις χρησιμοποιούσαν τον Αιγινητικό κανόνα για τις τοπικές τους κοπές, το αθηναϊκό τετράδραχμο λειτούργησε ως το διεθνές «σκληρό νόμισμα» της Ανατολικής Μεσογείου. Η Αθήνα είχε ζωτική ανάγκη εισαγωγής σιτηρών, και η εύφορη θεσσαλική πεδιάδα αποτελούσε έναν από τους σημαντικότερους προμηθευτές σίτου και ιππικού.',
+        everydayPeople:
+          'Για τους μεγάλους γαιοκτήμονες, τους εμπόρους σιτηρών και τους προμηθευτές αλόγων της Θεσσαλίας, η «γλαύκα» ήταν η πιο αξιόπιστη μορφή πληρωμής και αποταμίευσης. Ένας απλός αγρότης ή τεχνίτης της αγοράς σπάνια κρατούσε ολόκληρο τετράδραχμο στα χέρια του —η αγοραστική του δύναμη ισοδυναμούσε με αρκετές ημέρες εργασίας ειδικευμένου τεχνίτη. Όταν οι Θεσσαλοί κινδύνευαν από πολεμικές επιδρομές, απέκρυπταν τα τετράδραχμα σε πήλινα αγγεία μέσα στο χώμα («θησαυρούς»), ενώ προσκυνητές τα κατέθεταν ως πολύτιμα αναθήματα στα ιερά.',
+        obverse:
+          'Κεφαλή της θεάς Αθηνάς προς τα δεξιά, με αμυγδαλωτό μάτι αρχαϊκής-πρώιμης κλασικής σύμβασης (που διατηρήθηκε σκόπιμα για να αναγνωρίζεται αμέσως το νόμισμα στις ξένες αγορές). Φοράει αττικό κράνος χωρίς παραγναθίδες, στολισμένο με τρία όρθια φύλλα ελιάς και έλικα ανθεμίου, καθώς και στρογγυλό σκουλαρίκι.',
+        reverse:
+          'Όρθια γλαύκα (κουκουβάγια, ιερό πτηνό της Αθηνάς) προς τα δεξιά με το κεφάλι στραμμένο κατά μέτωπο. Πίσω της διακρίνεται κλαδί ελιάς με δύο φύλλα και καρπό, αριστερά ημισέληνος (σύμβολο της νυχτερινής φύσης του πτηνού και ανάμνηση της νίκης στον Μαραθώνα), και δεξιά κάθετα η επιγραφή «ΑΘΕ» (ΑΘΗΝΑΙΩΝ) μέσα σε βαθύ έγκοιλο τετράγωνο (αποτύπωμα της άνω σφραγίδας της μήτρας).',
+        excavationSites:
+          'Πανθεσσαλικό Ιερό Αθηνάς Ιτωνίας (Φιλία Καρδίτσας), ανασκαφικά στρώματα και νομισματικοί «θησαυροί» στην περιοχή της Λάρισας, των Φαρσάλων και των παραλίων του Παγασητικού.'
+      },
+      {
+        slideNumber: 3,
+        type: 'coin',
+        eraId: 'classical',
+        eraBadge: 'Κλασική Εποχή • 5ος–4ος αι. π.Χ.',
+        dateRange: '5ος – 4ος αι. π.Χ.',
+        metalTag: 'Άργυρος • Αιγινητικός Κανόνας',
+        denomination: 'Δίδραχμο (~12,2 γρ.) & Δραχμή (~6,1 γρ.)',
+        title: 'Αργυρό Δίδραχμο / Δραχμή της Λάρισας',
+        subtitle: 'Η μητρόπολη του θεσσαλικού κάμπου και η παράδοση της ιπποτροφίας',
+        images: [
+          { file: 'Larisa.jpg', label: 'Αργυρή Δραχμή / Δίδραχμο Λάρισας' },
+          { file: 'Ancient_Larissa_coin_description_4ce2a358_2K.jpg', label: 'Λεπτομέρεια Τύπου Λάρισας' }
+        ],
+        historyWhyHow:
+          'Η Λάρισα, έδρα της ισχυρής αριστοκρατικής οικογένειας των Αλευαδών και ηγετική δύναμη της Θεσσαλικής Τετραρχίας, έκοψε εκτεταμένες σειρές αργυρών νομισμάτων στον Αιγινητικό νομισματικό κανόνα (ο οποίος κυριαρχούσε στην κεντρική και νότια Ελλάδα). Κατά τον 5ο αιώνα π.Χ. τα νομίσματα κατασκευάζονταν με τη σφυρήλατη τεχνική (το πυρακτωμένο αργυρό πέταλο τοποθετούνταν ανάμεσα στον ακίνητο άκμονα και τον κινητό χαρακτήρα, αφήνοντας βαθύ έγκοιλο τετράγωνο στον οπισθότυπο), ενώ στις αρχές του 4ου αιώνα π.Χ. η χαρακτική της Λάρισας έφτασε σε καλλιτεχνικό κολοφώνα, επηρεασμένη από τα περίφημα ανφάς πορτρέτα των Συρακουσών (του χαράκτη Κιμώνα).',
+        everydayPeople:
+          'Το νόμισμα της Λάρισας αντανακλούσε τον τρόπο ζωής των κατοίκων της πεδιάδας. Το άλογο δεν ήταν απλώς έμβλημα πλούτου των αριστοκρατών ιππέων, αλλά η καρδιά της θεσσαλικής κοινωνίας: εκτροφείς ίππων, ιπποκόμοι, σιδηρουργοί, δερματουργοί και έμποροι ζώων ζούσαν γύρω από την ιπποτροφία. Στις αγορές της Λάρισας, οι δραχμές χρησιμοποιούνταν για χονδρικές αγορές σιτηρών, μαλλιού και ζώων, ενώ οι ταυροκαθαψίες —το παραδοσιακό θεσσαλικό αγώνισμα όπου έφιπποι νέοι κατέβαλλαν άγριους ταύρους— αποτελούσαν τη μεγαλύτερη λαϊκή γιορτή της πόλης.',
+        obverse:
+          'Στις πρωιμότερες κοπές (5ος αι. π.Χ.) απεικονίζεται έφιππος ή πεζός Θεσσαλός νέος με πέτασο και χλαμύδα να τιθασεύει ταύρο (ταυροκαθαψία). Στις ώριμες κλασικές κοπές (αρχές 4ου αι. π.Χ.) κυριαρχεί η κατά μέτωπο (ανφάς) κεφαλή της επώνυμης Νύμφης Λάρισας, ελαφρώς στραμμένη αριστερά, με πλούσια, ανεμίζουσα κόμη συγκρατημένη από άμπυκα, σκουλαρίκια και περιδέραιο.',
+        reverse:
+          'Θεσσαλικό άλογο ελεύθερο, άλλοτε σε ζωηρό καλπασμό με χαλαρά ηνία, άλλοτε σε στάση βόσκησης ή έτοιμο να κυλιστεί στο έδαφος, αποδοσμένο με εξαιρετική ανατομική ακρίβεια. Πλαισιώνεται από την εθνική επιγραφή «ΛΑΡΙΣΑΙΩΝ» ή «ΛΑΡΙΣΑ» (σε έγκοιλο τετράγωνο στις παλαιότερες σειρές, σε επίπεδο πεδίο στις νεότερες).',
+        excavationSites:
+          'Αρχαία Λάρισα (Φρούριο και θέατρο), νεκροταφεία της θεσσαλικής πεδιάδας, Ιερό Αθηνάς Ιτωνίας στη Φιλία Καρδίτσας και πολυάριθμοι «θησαυροί» στη βόρεια και κεντρική Θεσσαλία.'
+      },
+      {
+        slideNumber: 4,
+        type: 'coin',
+        eraId: 'classical',
+        eraBadge: 'Κλασική Εποχή • 5ος–4ος αι. π.Χ.',
+        dateRange: '5ος – 4ος αι. π.Χ.',
+        metalTag: 'Άργυρος • Αιγινητικός Κανόνας',
+        denomination: 'Δίδραχμο, Δραχμή & Ημίδραχμο',
+        title: 'Αργυρό Δίδραχμο / Δραχμή των Φαρσάλων',
+        subtitle: 'Ο στρατηγικός κόμβος της νότιας Θεσσαλίας και το ιππικό των Φαρσαλίων',
+        images: [
+          { file: 'Farsala.jpg', label: 'Αργυρή Κοπή Φαρσάλων' },
+          { file: 'Coin_of_ancient_Pharsalos_ab7ae285_2K.jpg', label: 'Τύπος Αθηνάς & Ιππέα Φαρσάλων' }
+        ],
+        historyWhyHow:
+          'Τα Φάρσαλα, χτισμένα σε δεσπόζουσα θέση πάνω στον άξονα που ένωνε τις Θερμοπύλες και τη νότια Ελλάδα με την κεντρική Θεσσαλία, αποτελούσαν την κύρια δύναμη της Φθιώτιδας τετραρχίας. Κατά τον Πελοποννησιακό Πόλεμο και τον 4ο αιώνα π.Χ. (εποχή του Πολυδάμαντα και του Ιάσονα των Φερών), η πόλη διατηρούσε ισχυρό, πειθαρχημένο ιππικό. Έκοψε αργυρά νομίσματα στον Αιγινητικό κανόνα για να χρηματοδοτήσει τις αμυντικές της ανάγκες, τις συμμαχίες της και τις εμπορικές ανταλλαγές που διέρχονταν από την επικράτειά της.',
+        everydayPeople:
+          'Για τους κατοίκους των Φαρσάλων, η λατρεία της πολεμικής Αθηνάς και η παράδοση του ιππικού ήταν άρρηκτα δεμένες με την καθημερινή ασφάλεια της κοινότητας. Οι αγρότες της φαρσαλινής πεδιάδας, οι έμποροι που ταξίδευαν προς τα νότια περάσματα της Όθρυος και οι προσκυνητές που κατευθύνονταν στη γειτονική Φιλία Καρδίτσας χρησιμοποιούσαν τις δραχμές και τα ημίδραχμα των Φαρσάλων στις συναλλαγές τους, ενώ οι οικογένειες συχνά τοποθετούσαν ένα αργυρό νόμισμα ως «οβολό» στις ταφές των νεκρών τους.',
+        obverse:
+          'Κεφαλή της θεάς Αθηνάς προς τα δεξιά με αττικό κράνος, συχνά διακοσμημένο με έλικα, φτερωτό δράκοντα ή Σκύλλα, και λεπτομερή απόδοση της κόμης. Σε ορισμένες κοπές χαράσσεται πίσω από τον λαιμό το αρχικό γράμμα του χαράκτη (π.χ. «Τ» για τον χαράκτη Τηλέφαντο).',
+        reverse:
+          'Στις παλαιότερες σειρές (5ος αι. π.Χ.) εμφανίζεται προτομή ίππου μέσα σε έγκοιλο τετράγωνο. Στα δίδραχμα του 4ου αιώνα π.Χ. απεικονίζεται έφιππος Θεσσαλός πολεμιστής (ιππέας) καλπάζων προς τα δεξιά, με πέτασο, χλαμύδα και υψωμένη μάστιγα (λαγωβόλο), συνοδευόμενος από την επιγραφή «ΦΑ» ή «ΦΑΡ» / «ΦΑΡΣΑΛΙΩΝ».',
+        excavationSites:
+          'Αρχαία Φάρσαλα (οικιστικά στρώματα και νεκροταφεία), Ιερό Αθηνάς Ιτωνίας στη Φιλία Καρδίτσας, καθώς και ευρήματα κατά μήκος της νότιας θεσσαλικής πεδιάδας.'
+      },
+      {
+        slideNumber: 5,
+        type: 'coin',
+        eraId: 'classical',
+        eraBadge: 'Κλασική Εποχή • 5ος–4ος αι. π.Χ.',
+        dateRange: '5ος – 4ος αι. π.Χ.',
+        metalTag: 'Άργυρος • Αιγινητικός Κανόνας',
+        denomination: 'Δραχμή, Ημίδραχμο & Οβολός',
+        title: 'Αργυρές Κοπές Σκοτούσσας, Κραννώνος, Φερών & Τρίκκης',
+        subtitle: 'Η πολυφωνία των θεσσαλικών πόλεων-κρατών στον θεσσαλικό κάμπο',
+        images: [
+          { file: 'Skotoussa.jpg', label: 'Νόμισμα Σκοτούσσας' },
+          { file: 'Kranonas.jpg', label: 'Νόμισμα Κραννώνος' },
+          { file: 'Ferres.jpg', label: 'Νόμισμα Φερών' },
+          { file: 'Trikki.jpg', label: 'Νόμισμα Τρίκκης' }
+        ],
+        historyWhyHow:
+          'Πέρα από τη Λάρισα και τα Φάρσαλα, η κλασική Θεσσαλία χαρακτηριζόταν από ένα πυκνό δίκτυο αυτόνομων πόλεων, καθεμία από τις οποίες εξέφραζε την πολιτική της ανεξαρτησία και τις τοπικές της λατρείες μέσω της νομισματοκοπίας της. Η Σκοτούσσα (ανάμεσα σε Λάρισα και Φάρσαλα), ο Κραννών (έδρα των Σκοπαδών), οι Φερές (που επί Ιάσονα και Αλεξάνδρου των Φερών διεκδίκησαν την ηγεμονία όλης της Θεσσαλίας) και η Τρίκκη (στη δυτική Θεσσαλία, κέντρο της αρχαιότερης λατρείας του Ασκληπιού) έκοψαν αργυρά νομίσματα στον κοινό Αιγινητικό κανόνα, επιτρέποντας την εύκολη ανταλλαγή τους σε ολόκληρη την περιοχή.',
+        everydayPeople:
+          'Η ύπαρξη νομισμάτων από πολλές γειτονικές πόλεις σήμαινε ότι στην καθημερινή αγορά ενός χωριού ή μιας πόλης του κάμπου κυκλοφορούσαν ταυτόχρονα κέρματα με διαφορετικά εμβλήματα. Ένας κτηνοτρόφος από την Τρίκκη που κατέβαινε να πουλήσει τυρί ή δέρματα, ένας προσκυνητής που επισκεπτόταν το Ασκληπιείο της Τρίκκης για θεραπεία, ή ένας έμπορος στο λιμάνι των Παγασών (επίνειο των Φερών) αναγνώριζε αμέσως την προέλευση κάθε νομίσματος από τα σύμβολά του: το άλογο, τον ταύρο, τη θεά Εννοδία ή τον Ασκληπιό.',
+        obverse:
+          'Σκοτούσσα & Κραννών: Κεφαλή Ηρακλή, Απόλλωνα, Αθηνάς ή Δία. Φερές: Νεανική κεφαλή ή η θεά Εννοδία (Φεραία Άρτεμις) με δάδες. Τρίκκη: Νεανικός ήρως (Θεσσαλός) που τιθασεύει ταύρο (ταυροκαθαψία), παρόμοιος με τον τύπο της Λάρισας.',
+        reverse:
+          'Σκοτούσσα: Προτομή ίππου ή άλογο με επιγραφή «ΣΚΟ» / «ΣΚΟΤ». Κραννών: Άλογο ή το ιδιότυπο ιερό χάλκινο αμάξιο με τα κοράκια (που κατά την παράδοση χρησιμοποιούνταν για να προκαλούν βροχή σε περιόδους ξηρασίας) με επιγραφή «ΚΡΑΝ». Φερές: Άλογο ή λέων-κρήνη Υπέρεια με «ΦΕΡΑΙΩΝ». Τρίκκη: Προτομή ίππου σε έγκοιλο τετράγωνο με «ΤΡΙΚΚΑΙΩΝ».',
+        excavationSites:
+          'Σκοτούσσα, Κραννών, Φερές (Βελεστίνο), Τρίκκη (Τρίκαλα) και ως αναθήματα στο Πανθεσσαλικό Ιερό της Αθηνάς Ιτωνίας στη Φιλία Καρδίτσας.'
+      },
+      {
+        slideNumber: 6,
+        type: 'coin',
+        eraId: 'classical',
+        eraBadge: 'Κλασική Εποχή • 4ος αι. π.Χ.',
+        dateRange: '395–338 π.Χ.',
+        metalTag: 'Άργυρος • Αιγινητικός Κανόνας (~12,2 γρ.)',
+        denomination: 'Στατήρας (Δίδραχμο)',
+        title: 'Αργυρός Στατήρας του Βοιωτικού Κοινού (Θήβα)',
+        subtitle: 'Προσκυνητές, συμμαχίες και αναθήματα στο Ιερό της Αθηνάς Ιτωνίας',
+        images: [
+          { file: 'Αργυρός_στατήρας_Βοιωτικού_Κοινού_f8dac841_2K.jpg', label: 'Αργυρός Στατήρας Βοιωτικού Κοινού' }
+        ],
+        historyWhyHow:
+          'Κατά τον 4ο αιώνα π.Χ. (ιδίως την περίοδο της θηβαϊκής ηγεμονίας υπό τον Επαμεινώνδα και τον Πελοπίδα, 371–362 π.Χ.), η Θήβα παρενέβη ενεργά στα πράγματα της Θεσσαλίας εναντίον του τυράννου Αλεξάνδρου των Φερών. Το Βοιωτικό Κοινό έκοβε βαριούς αργυρούς στατήρες στον ίδιο Αιγινητικό κανόνα που ίσχυε και στη Θεσσαλία, γεγονός που καθιστούσε τα βοιωτικά νομίσματα άμεσα αποδεκτά στις θεσσαλικές συναλλαγές χωρίς ανάγκη αργυραμοιβών.',
+        everydayPeople:
+          'Η λατρεία της Αθηνάς Ιτωνίας αποτελούσε τον βαθύτερο πνευματικό δεσμό ανάμεσα στους Θεσσαλούς και τους Βοιωτούς —καθώς σύμφωνα με την παράδοση οι Βοιωτοί μετέφεραν τη λατρεία της από τη θεσσαλική Ίτωνα στην Κορώνεια της Βοιωτίας. Προσκυνητές, απεσταλμένοι πόλεων και στρατιώτες που διέσχιζαν τα περάσματα της κεντρικής Ελλάδας επισκέπτονταν το Πανθεσσαλικό Ιερό στη Φιλία Καρδίτσας και άφηναν βοιωτικούς στατήρες ως τάματα ευγνωμοσύνης ή προσφορές για ασφαλές ταξίδι.',
+        obverse:
+          'Η εμβληματική βοιωτική ασπίδα: ωοειδής ασπίδα με δύο χαρακτηριστικές ημικυκλικές εγκοπές στο μέσο των μακριών πλευρών της, σύμβολο της στρατιωτικής ενότητας των βοιωτικών πόλεων.',
+        reverse:
+          'Δίωτος αμφορέας τοποθετημένος κάθετα μέσα σε ρηχή κυκλική εσοχή, πλαισιωμένος από τα αρχικά «ΘΕ» (Θήβα) ή «ΒΟΙ» (Βοιωτοί) και συχνά με το όνομα του Βοιωτάρχη/άρχοντα της κοπής (όπως ΧΑΡΟ, ΕΠΑΜ κ.ά.) και μικρά σύμβολα (ρόπαλο Ηρακλή, στάχυ, κισσόφυλλο).',
+        excavationSites:
+          'Πανθεσσαλικό Ιερό της Αθηνάς Ιτωνίας στη Φιλία Καρδίτσας (αναθηματικές αποθέσεις) και νομισματικοί θησαυροί της κεντρικής Ελλάδας.'
+      },
+      {
+        slideNumber: 7,
+        type: 'coin',
+        eraId: 'hellenistic',
+        eraBadge: 'Ύστερη Κλασική / Πρώιμη Ελληνιστική • 359–323 π.Χ.',
+        dateRange: '359–323 π.Χ.',
+        metalTag: 'Άργυρος & Χρυσός • Αττικός / Μακεδονικός Κανόνας',
+        denomination: 'Τετράδραχμο & Χρυσός Στατήρας',
+        title: 'Νομίσματα Φιλίππου Β΄ & Μεγάλου Αλεξάνδρου',
+        subtitle: 'Η ένωση της Θεσσαλίας υπό τη μακεδονική ηγεμονία και η εκστρατεία στην Ασία',
+        images: [
+          { file: 'FilliposB.jpg', label: 'Νόμισμα Φιλίππου Β΄' },
+          { file: 'MegasAlexander.jpg', label: 'Τετράδραχμο Μεγάλου Αλεξάνδρου' }
+        ],
+        historyWhyHow:
+          'Η άνοδος του Φιλίππου Β΄ στη Μακεδονία άλλαξε ριζικά τη Θεσσαλία: αφού νίκησε τους Φωκείς στη Μάχη του Κροκίου Πεδίου (352 π.Χ.), εξελέγη ισόβιος άρχοντας του Θεσσαλικού Κοινού και ενέταξε το περίφημο θεσσαλικό ιππικό στον μακεδονικό στρατό. Ο Μέγας Αλέξανδρος υιοθέτησε τον Αττικό νομισματικό κανόνα για τα αργυρά του τετράδραχμα, δημιουργώντας ένα ενιαίο αυτοκρατορικό νόμισμα από την Ελλάδα έως την Ινδία, τροφοδοτούμενο από τους αμύθητους περσικούς θησαυρούς.',
+        everydayPeople:
+          'Χιλιάδες Θεσσαλοί ιππείς —με επικεφαλής τους ευγενείς της Φαρσάλου και της Λάρισας— ακολούθησαν τον Μέγα Αλέξανδρο στην Ασία. Όταν οι βετεράνοι επέστρεψαν στην πατρίδα τους (μετά το 330 π.Χ.), έφεραν μαζί τους μεγάλες ποσότητες αλεξανδρινών τετραδράχμων και χρυσών στατήρων από τους μισθούς και τα λάφυρά τους. Αυτό το νέο χρήμα αναζωογόνησε την οικονομία της θεσσαλικής υπαίθρου, εκτόπισε σταδιακά τις τοπικές αργυρές κοπές των πόλεων και συνδέθηκε με ταφικά έθιμα και κρυμμένους «θησαυρούς».',
+        obverse:
+          'Φίλιππος Β΄: Δαφνοστεφής κεφαλή του Ολυμπίου Διός προς τα δεξιά (σε ανάμνηση των ολυμπιακών νικών του Φιλίππου). Μέγας Αλέξανδρος: Νεανική κεφαλή του Ηρακλή προς τα δεξιά, καλυμμένη με τη λεοντή του λιονταριού της Νεμέας.',
+        reverse:
+          'Φίλιππος Β΄: Γυμνός νεαρός αναβάτης (κέλης) που κρατά φοίνικα νίκης πάνω σε άλογο, με επιγραφή «ΦΙΛΙΠΠΟΥ». Μέγας Αλέξανδρος: Ο Δίας Αετοφόρος καθιστός σε θρόνο προς τα αριστερά, κρατώντας αετό στο δεξί χέρι και σκήπτρο στο αριστερό, με επιγραφή «ΑΛΕΞΑΝΔΡΟΥ» (ή «ΒΑΣΙΛΕΩΣ ΑΛΕΞΑΝΔΡΟΥ»).',
+        excavationSites:
+          'Πολυάριθμοι ταφικοί «θησαυροί» και ανασκαφές σε Λάρισα, Φάρσαλα, Τρίκκη, Δημητριάδα και σε ολόκληρη τη θεσσαλική πεδιάδα.'
+      },
+      {
+        slideNumber: 8,
+        type: 'coin',
+        eraId: 'hellenistic',
+        eraBadge: 'Ελληνιστική Εποχή • 3ος–2ος αι. π.Χ.',
+        dateRange: '294–168 π.Χ.',
+        metalTag: 'Χαλκός (με φυσική πατίνα)',
+        denomination: 'Χάλκινο Κέρμα (Χαλκούς / Δίχαλκο)',
+        title: 'Χάλκινες Κοπές Δημητριάδος & Μακεδόνων Βασιλέων',
+        subtitle: 'Το ναυτικό ορμητήριο του Παγασητικού και το καθημερινό χάλκινο κέρμα',
+        images: [
+          { file: 'Dimitrias.jpg', label: 'Χάλκινη Κοπή Δημητριάδος' },
+          { file: 'Ancient_bronze_coin_of_Demetrias_bfd16097_2K.jpg', label: 'Ελληνιστικό Χάλκινο Νόμισμα Δημητριάδος' }
+        ],
+        historyWhyHow:
+          'Το 294 π.Χ., ο βασιλιάς της Μακεδονίας Δημήτριος ο Πολιορκητής ίδρυσε τη Δημητριάδα στον μυχό του Παγασητικού κόλπου (συνενώνοντας τις γύρω κώμες της Μαγνησίας), μετατρέποντάς την σε μία από τις τρεις «πέδες της Ελλάδος» (μαζί με τη Χαλκίδα και τον Ακροκόρινθο). Η πόλη λειτουργούσε ως βασιλική έδρα, ναύσταθμος και εμπορικό λιμάνι. Κατά τον 3ο και 2ο αιώνα π.Χ., η μαζική παραγωγή χάλκινων νομισμάτων από τα βασιλικά νομισματοκοπεία (Αντιγόνου Γονατά, Φιλίππου Ε΄) και την ίδια τη Δημητριάδα κάλυψε τις ανάγκες μιας ραγδαία αναπτυσσόμενης αστικής οικονομίας.',
+        everydayPeople:
+          'Αν το ασήμι ήταν το νόμισμα των μεγάλων συναλλαγών, ο χαλκός ήταν το νόμισμα του απλού λαού. Στα λιμάνια, τα ναυπηγεία, τα εργαστήρια κεραμικής και τις αγορές της Δημητριάδος, οι ναυτικοί, οι λιμενεργάτες, οι ψαράδες και οι νοικοκυρές πλήρωναν με χάλκινα κέρματα για ένα καρβέλι ψωμί, ψάρια του Παγασητικού, κρασί, λάδι ή μια επίσκεψη στα δημόσια λουτρά. Επειδή τα χάλκινα νομίσματα είχαν μικρή αξία, χάνονταν συχνά στα δάπεδα των σπιτιών και στους δρόμους —γι’ αυτό αποτελούν σήμερα τα πιο πολύτιμα χρονολογικά ευρήματα των αρχαιολόγων.',
+        obverse:
+          'Κεφαλή του Ποσειδώνα (προστάτη της θάλασσας και της ναυσιπλοΐας) με ταινία, ή κεφαλή δαφνοστεφούς Απόλλωνα / Αρτέμιδος προς τα δεξιά, αποδοσμένη με δυναμικό ελληνιστικό ρεαλισμό.',
+        reverse:
+          'Πλώρη πολεμικού πλοίου (με το χάλκινο έμβολο στην ίσαλο γραμμή, σύμβολο της ναυτικής ισχύος της Δημητριάδος και των Αντιγονιδών), ή τρίαινα / άγκυρα, πλαισιωμένη από τη συντομογραφία «ΔΗΜΗ» (Δημητριέων) ή βασιλικά μονογράμματα.',
+        excavationSites:
+          'Αρχαία Δημητριάδα (Βόλος — ανάκτορο, θέατρο, αγορά, ιερά), Αλμυρός (Άλος) και παράλιοι οικισμοί του Παγασητικού κόλπου.'
+      },
+      {
+        slideNumber: 9,
+        type: 'coin',
+        eraId: 'hellenistic',
+        eraBadge: 'Ελληνιστική Εποχή • 3ος–2ος αι. π.Χ.',
+        dateRange: 'περ. 279–168 π.Χ.',
+        metalTag: 'Άργυρος • Κερκυραϊκός / Αιτωλικός Κανόνας (~10,5 γρ.)',
+        denomination: 'Στατήρας',
+        title: 'Αργυρός Στατήρας του Κοινού των Αιτωλών',
+        subtitle: 'Συγκρούσεις, μισθοφόροι και «θησαυροί» πολέμου στη Θεσσαλία',
+        images: [
+          { file: 'Silver_stater_of_Aetolian_League_7fe756c6_2K.jpg', label: 'Αργυρός Στατήρας Κοινού των Αιτωλών' }
+        ],
+        historyWhyHow:
+          'Μετά την ηρωική απόκρουση της γαλατικής επιδρομής στους Δελφούς (279 π.Χ.), το Κοινό των Αιτωλών αναδείχθηκε σε πρωταγωνιστική δύναμη της κεντρικής Ελλάδας. Κατά τον 3ο αιώνα π.Χ. οι Αιτωλοί επέκτειναν την επιρροή τους στη νότια και δυτική Θεσσαλία (Αχαΐα Φθιώτιδα, Δολοπία, περιοχές γύρω από τα Φάρσαλα και την Καρδίτσα), συγκρουόμενοι σφοδρά με τους Μακεδόνες βασιλείς (Φίλιππο Ε΄) και συμμαχώντας με τους Ρωμαίους στον Β΄ Μακεδονικό Πόλεμο (Μάχη των Κυνός Κεφαλών, 197 π.Χ.).',
+        everydayPeople:
+          'Για τους κατοίκους της δυτικής και νότιας Θεσσαλίας, η παρουσία αιτωλικών στατήρων συνδέθηκε με ταραγμένα χρόνια στρατιωτικών διελεύσεων, επιστρατεύσεων και μισθοδοσίας στρατευμάτων. Οι χωρικοί που αναγκάζονταν να εγκαταλείψουν προσωρινά τα χωριά τους μπροστά στα στρατεύματα έκρυβαν τις οικονομίες τους (αιτωλικά, μακεδονικά και θεσσαλικά αργυρά νομίσματα) κάτω από τα δάπεδα των σπιτιών τους. Όσοι δεν επέστρεψαν ποτέ, άφησαν πίσω τους τους «θησαυρούς» που αποκαλύπτει σήμερα η αρχαιολογική σκαπάνη.',
+        obverse:
+          'Νεανική κεφαλή του Ηρακλή προς τα δεξιά, με τη λεοντή του λιονταριού της Νεμέας δεμένη κάτω από το πηγούνι, σε έντονη ελληνιστική τεχνοτροπία με βαθιά σκίαση.',
+        reverse:
+          'Η προσωποποίηση της ένοπλης Αιτωλίας καθιστή προς τα δεξιά πάνω σε σωρό από γαλατικές και μακεδονικές ασπίδες (λάφυρα των νικών της ομοσπονδίας). Φοράει χιτωνίσκο, χλαμύδα και κυνηγετικές κρηπίδες, κρατά δόρυ και ξίφος, ενώ συνοδεύεται από την επιγραφή «ΑΙΤΩΛΩΝ» και το σύμβολο του καλυδωνίου κάπρου ή αιχμής δόρατος.',
+        excavationSites:
+          'Νομισματικοί θησαυροί στην περιοχή Καρδίτσας, Φαρσάλων και Σκοτούσσας (περιοχή Κυνός Κεφαλών), καθώς και αναθήματα στο Ιερό της Φιλίας.'
+      },
+      {
+        slideNumber: 10,
+        type: 'coin',
+        eraId: 'hellenistic',
+        eraBadge: 'Ελληνιστική Εποχή • 2ος–1ος αι. π.Χ.',
+        dateRange: '196–27 π.Χ.',
+        metalTag: 'Άργυρος & Χαλκός • Αττικός / Ρωμαϊκός Κανόνας',
+        denomination: 'Δίδραχμο (~6,1 γρ. μειωμένου Αττικού) & Χαλκούς',
+        title: 'Νομίσματα του Θεσσαλικού Κοινού (και Περιοίκων Περραιβών & Μαγνήτων)',
+        subtitle: 'Η ομοσπονδιακή ανασυγκρότηση υπό την προστασία της Αθηνάς Ιτωνίας',
+        images: [
+          { file: 'ThessalianKoino.jpg', label: 'Νόμισμα Θεσσαλικού Κοινού' },
+          { file: 'Αργυρό_δίδραχμο_Θεσσαλίας_6de17196_2K.jpg', label: 'Αργυρό Δίδραχμο Θεσσαλικού Κοινού' },
+          { file: 'Χάλκινο_νόμισμα_Θεσσαλικού_Κοινού_8d446b1f_2K.jpg', label: 'Χάλκινο Νόμισμα Θεσσαλικού Κοινού' },
+          { file: 'Ancient_silver_coin_description_4d80d02c_2K.jpg', label: 'Αργυρή Κοπή Περιοίκων (Περραιβοί / Μάγνητες)' }
+        ],
+        historyWhyHow:
+          'Μετά τη ρωμαϊκή νίκη στις Κυνός Κεφαλές (197 π.Χ.) και τη διακήρυξη της «ελευθερίας των Ελλήνων» από τον Τίτο Κουίνκτιο Φλαμινίνο στα Ίσθμια (196 π.Χ.), ανασυγκροτήθηκε το ομοσπονδιακό Θεσσαλικό Κοινό με έδρα τη Λάρισα, ενώ παράλληλα αυτόνομα κοινά απέκτησαν και οι περίοικοι λαοί της Θεσσαλίας: οι Περραιβοί (στα βόρεια ορεινά περάσματα του Ολύμπου) και οι Μάγνητες (στο Πήλιο και τον Παγασητικό). Το Θεσσαλικό Κοινό έκοψε τεράστιες σειρές αργυρών διδράχμων (προσαρμοσμένων πλέον στον ρωμαϊκό δηνάριο/μειωμένο Αττικό κανόνα) και χάλκινων νομισμάτων, με χαραγμένα τα ονόματα των εκλεγμένων στρατηγών και ταμιών της ομοσπονδίας.',
+        everydayPeople:
+          'Για πρώτη φορά, ένας κάτοικος της Λάρισας, της Τρίκκης, της Καρδίτσας ή της Σκοτούσσας χρησιμοποιούσε ένα ενιαίο «παναθεσσαλικό» νόμισμα με κοινή εθνική επιγραφή («ΘΕΣΣΑΛΩΝ»). Τα αργυρά δίδραχμα εξυπηρετούσαν τους ομοσπονδιακούς φόρους, τις μεγάλες εμπορικές συμφωνίες και τις γιορτές των Ιτωνίων στη Φιλία, ενώ τα χάλκινα νομίσματα του Κοινού γέμισαν τις τσέπες των απλών πολιτών στις καθημερινές αγορές, στους ξενώνες των ιερών και στα πανηγύρια του κάμπου.',
+        obverse:
+          'Στα αργυρά δίδραχμα: Κεφαλή του στεφανωμένου με βελανιδιά Διός προς τα δεξιά. Στα χάλκινα: Κεφαλή δαφνοστεφούς Απόλλωνα, Αθηνάς με κράνος ή Διός (και αντίστοιχα στους Περραιβούς και Μάγνητες).',
+        reverse:
+          'Η μαχόμενη Αθηνά Ιτωνία «διαβαίνουσα» προς τα δεξιά, κρατώντας ασπίδα στο αριστερό χέρι και πάλλουσα δόρυ με το δεξί, πλαισιωμένη από την επιγραφή «ΘΕΣΣΑΛΩΝ» και τα ονόματα των ομοσπονδιακών αρχόντων. (Στους Μάγνητες: πλώρη πλοίου / Αργώ με «ΜΑΓΝΗΤΩΝ»· στους Περραιβούς: ίππος ή σύμβολα με «ΠΕΡΡΑΙΒΩΝ»).',
+        excavationSites:
+          'Πανθεσσαλικό Ιερό Αθηνάς Ιτωνίας (Φιλία Καρδίτσας — πολυπληθέστερη κατηγορία ευρημάτων), Λάρισα, Φάρσαλα, Ελασσόνα (Περραιβία), Δημητριάδα (Μαγνησία).'
+      },
+      {
+        slideNumber: 11,
+        type: 'coin',
+        eraId: 'roman',
+        eraBadge: 'Ρωμαϊκή Εποχή • 1ος αι. π.Χ. – 4ος αι. μ.Χ.',
+        dateRange: '48 π.Χ. – 337 μ.Χ.',
+        metalTag: 'Άργυρος (Δηνάριο) & Χαλκός (Φόλλις / Κεντενιονάλιος)',
+        denomination: 'Ρωμαϊκό Δηνάριο & Κωνσταντίνειος Χάλκινος Φόλλις',
+        title: 'Από τον Ιούλιο Καίσαρα (Φάρσαλα 48 π.Χ.) έως τον Κωνσταντίνο Α΄ τον Μέγα',
+        subtitle: 'Η ενσωμάτωση της Θεσσαλίας στη ρωμαϊκή αυτοκρατορική οικονομία',
+        images: [
+          { file: 'Julius Ceasar.jpg', label: 'Ρωμαϊκό Δηνάριο Ιουλίου Καίσαρα' },
+          { file: 'Romi.jpg', label: 'Ρωμαϊκή Αυτοκρατορική Κοπή' },
+          { file: 'Roman_bronze_coin_of_Constantine_dc7600dc_2K.jpg', label: 'Χάλκινο Νόμισμα Κωνσταντίνου Α΄' }
+        ],
+        historyWhyHow:
+          'Το 48 π.Χ., η πεδιάδα των Φαρσάλων έγινε το επίκεντρο του ρωμαϊκού κόσμου στην αποφασιστική σύγκρουση μεταξύ Ιουλίου Καίσαρα και Πομπηίου. Στη συνέχεια, επί Αυγούστου (27 π.Χ.), η Θεσσαλία ενσωματώθηκε στην επαρχία της Αχαΐας (και αργότερα της Μακεδονίας), ενώ τα τοπικά νομισματοκοπεία έπαυσαν οριστικά να κόβουν ασήμι, δίνοντας τη θέση τους στο αυτοκρατορικό ρωμαϊκό δηνάριο. Τρεις αιώνες αργότερα, ο Κωνσταντίνος Α΄ ο Μέγας (306–337 μ.Χ.) αναδιοργάνωσε τη νομισματική κυκλοφορία και μετέφερε την πρωτεύουσα στην Κωνσταντινούπολη (330 μ.Χ.), τοποθετώντας τη Θεσσαλία πάνω στους ζωτικούς χερσαίους και θαλάσσιους άξονες προς τη νέα βασιλεύουσα.',
+        everydayPeople:
+          'Η ένταξη στη ρωμαϊκή αυτοκρατορία έφερε ενιαίο νόμισμα από την Ισπανία έως τη Συρία. Οι Θεσσαλοί αγρότες και κτηνοτρόφοι πλήρωναν πλέον τους αυτοκρατορικούς φόρους σε ρωμαϊκά δηνάρια, ενώ στις μεγάλες αγροτικές επαύλεις (villae rusticae) του κάμπου και στα εργαστήρια των πόλεων κυκλοφορούσαν μαζικά τα μικρά χάλκινα νομίσματα του Κωνσταντίνου Α΄ για κάθε καθημερινή συναλλαγή, σηματοδοτώντας ταυτόχρονα τη σταδιακή μετάβαση των κατοίκων στον χριστιανισμό.',
+        obverse:
+          'Ιούλιος Καίσαρ: Ελέφαντας που ποδοπατά δράκοντα/σάλπιγγα με «CAESAR» ή πορτρέτο του δικτάτορα. Κωνσταντίνος Α΄: Προτομή του αυτοκράτορα προς τα δεξιά με διάδημα μαργαριταριών και αυτοκρατορική χλαμύδα, με επιγραφή «CONSTANTINVS MAX AVG».',
+        reverse:
+          'Ιούλιος Καίσαρ: Ιερατικά σκεύη (σπονδείο, περιρραντήριο, πέλεκυς, πίλος) ή Αινείας με τον Αγχίση. Κωνσταντίνος Α΄: Δύο στρατιώτες με δόρατα και ασπίδες εκατέρωθεν στρατιωτικών λαβάρων με επιγραφή «GLORIA EXERCITVS» και ένδειξη νομισματοκοπείου στο έξεργον («CONS» Κωνσταντινούπολη, «THES» Θεσσαλονίκη).',
+        excavationSites:
+          'Πεδιάδα Φαρσάλων, ρωμαϊκές επαύλεις και οικισμοί σε Λάρισα, Τρίκαλα, Καρδίτσα, Δημητριάδα και Φθιώτιδες Θήβες.'
+      },
+      {
+        slideNumber: 12,
+        type: 'coin',
+        eraId: 'protobyzantine',
+        eraBadge: 'Πρωτοβυζαντινή Περίοδος • 6ος αι. μ.Χ.',
+        dateRange: '518–565 μ.Χ.',
+        metalTag: 'Χαλκός (Φόλλις) & Χρυσός (Σόλιδος)',
+        denomination: 'Φόλλις (40 Νούμμια) & Χρυσός Σόλιδος',
+        title: 'Χάλκινος Φόλλις & Χρυσός Σόλιδος Ιουστίνου Α΄ / Ιουστινιανού Α΄',
+        subtitle: 'Η ακμή των Φθιωτίδων Θηβών και η νομισματική μεταρρύθμιση των 40 νουμμίων',
+        images: [
+          { file: 'Ioustinianos.jpg', label: 'Χρυσός Σόλιδος / Κοπή Ιουστινιανού Α΄' },
+          { file: 'Byzantine_bronze_follis_coin_des..._938175ff_2K.jpg', label: 'Πρωτοβυζαντινός Χάλκινος Φόλλις (40 Νούμμια)' }
+        ],
+        historyWhyHow:
+          'Για να αντιμετωπίσει τον πληθωρισμό των μικροσκοπικών χάλκινων νομισμάτων του 5ου αιώνα, ο αυτοκράτορας Αναστάσιος Α΄ (498 μ.Χ.) καθιέρωσε έναν μεγάλο, βαρύ χάλκινο φόλλι με σαφή ένδειξη αξίας: το ελληνικό γράμμα «Μ» (= 40 νούμμια). Ο Ιουστίνος Α΄ (518–527 μ.Χ.) και ο Ιουστινιανός Α΄ (527–565 μ.Χ.) διατήρησαν αυτό το σταθερό διμεταλλικό σύστημα (χρυσός σόλιδος για μεγάλες συναλλαγές και φόρους, βαρύς χάλκινος φόλλις για την καθημερινή αγορά), ενώ ο Ιουστινιανός οχύρωσε εκ νέου τις πόλεις και τα κάστρα της Θεσσαλίας.',
+        everydayPeople:
+          'Τον 6ο αιώνα μ.Χ., οι Φθιώτιδες Θήβες (σημερινή Νέα Αγχίαλος) αποτελούσαν το σπουδαιότερο χριστιανικό και εμπορικό λιμάνι της Θεσσαλίας, με εντυπωσιακές παλαιοχριστιανικές βασιλικές, ψηφιδωτά δάπεδα, εργαστήρια και αποθήκες. Στις στοές της αγοράς των Φθιωτίδων Θηβών, της Λάρισας και των Φαρσάλων, ο χάλκινος φόλλις με το μεγάλο «Μ» επέτρεπε στους απλούς τεχνίτες, τους εμπόρους και τους κατοίκους να γνωρίζουν ακριβώς την αξία των χρημάτων τους. Για τους αρχαιολόγους, οι φόλλεις του Ιουστινιανού Α΄ με χρονολογημένο έτος βασιλείας (μετά το 538 μ.Χ.) αποτελούν ακριβέστατο «χρονικό δείκτη» των στρωμάτων κατοίκησης.',
+        obverse:
+          'Προτομή του αυτοκράτορα (Ιουστίνου Α΄ ή Ιουστινιανού Α΄) σε προφίλ ή κατ’ ενώπιον (μετά το 538 μ.Χ.) με κράνος/διάδημα, θώρακα και σταυροφόρο σφαίρα, πλαισιωμένη από τη λατινική επιγραφή «DN IVSTINIANVS PP AVG».',
+        reverse:
+          'Μεγάλο ελληνικό γράμμα «Μ» (σημείο αξίας = 40 νούμμια), με σταυρό στην κορυφή, αστέρια ή σταυρούς στα πλάγια, γράμμα εργαστηρίου (Α, Β, Γ, Δ, Ε) κάτω από το Μ και ένδειξη νομισματοκοπείου στο έξεργον («CON» Κωνσταντινούπολη, «THES» Θεσσαλονίκη).',
+        excavationSites:
+          'Φθιώτιδες Θήβες (Νέα Αγχίαλος — βασιλικές και κοσμικά κτήρια), Λάρισα, Φάρσαλα, Τρίκαλα και οχυρωμένα κάστρα της Θεσσαλίας.'
+      },
+      {
+        slideNumber: 13,
+        type: 'coin',
+        eraId: 'middle-byzantine',
+        eraBadge: 'Μεσοβυζαντινή Περίοδος • 976–1055 μ.Χ.',
+        dateRange: '976–1055 μ.Χ.',
+        metalTag: 'Χαλκός • Ανώνυμοι Φόλλεις (Τάξεις A1/A2, B, C, D)',
+        denomination: 'Ανώνυμος Φόλλις (Χάλκινος)',
+        title: 'Οι Πρώτοι «Ανώνυμοι Φόλλεις» (Βασίλειος Β΄, Ρωμανός Γ΄, Μιχαήλ Δ΄, Κωνσταντίνος Θ΄)',
+        subtitle: 'Η θρησκευτική εικονογραφία στην υπηρεσία της καθημερινής αγοράς',
+        images: [
+          { file: 'Vizantio.jpg', label: 'Ανώνυμος Φόλλις Τάξης Α2 (Εποχή Βασιλείου Β΄)' },
+          { file: 'Romanus_III_bronze_follis_coin_7a8a5e8f_2K.jpg', label: 'Ανώνυμος Φόλλις Τάξης Β (Ρωμανός Γ΄ Αργυρός)' },
+          { file: 'Βυζαντινό_νόμισμα_Μιχαήλ_Δ΄_79a64f7f_2K.jpg', label: 'Ανώνυμος Φόλλις Τάξης C (Μιχαήλ Δ΄ Παφλαγών)' },
+          { file: 'Βυζαντινό_νόμισμα_Κωνσταντίνου_Θ΄_6dcd9a02_2K.jpg', label: 'Ανώνυμος Φόλλις Τάξης D (Κωνσταντίνος Θ΄ Μονομάχος)' }
+        ],
+        historyWhyHow:
+          'Επιστημονική διευκρίνιση: Από τη βασιλεία του Ιωάννη Α΄ Τσιμισκή (969–976 μ.Χ.) και του Βασιλείου Β΄ του Βουλγαροκτόνου (976–1025 μ.Χ.) έως τα τέλη του 11ου αιώνα, οι βυζαντινοί χάλκινοι φόλλεις κόβονταν χωρίς το όνομα ή το πορτρέτο του εκάστοτε αυτοκράτορα —γι’ αυτό ονομάζονται στη νομισματική επιστήμη «Ανώνυμοι Φόλλεις» (ταξινομημένοι από τον Philip Grierson σε Τάξεις A1/A2, B, C, D κ.λπ.). Η θεσμοθέτησή τους εξέφραζε την ιδέα ότι ο αληθινός Βασιλεύς της χριστιανικής αυτοκρατορίας είναι ο ίδιος ο Χριστός. Τα νομίσματα αυτά αποδίδονται στις βασιλείες των Βασιλείου Β΄ (Τάξη Α2), Ρωμανού Γ΄ Αργυρού (Τάξη Β, 1028–1034), Μιχαήλ Δ΄ Παφλαγόνος (Τάξη C, 1034–1041) και Κωνσταντίνου Θ΄ Μονομάχου (Τάξη D, 1042–1055) βάσει επιχτυπημάτων (overstrikes) και ανασκαφικών στρωμάτων.',
+        everydayPeople:
+          'Κατά τον 10ο και το πρώτο μισό του 11ου αιώνα, η Θεσσαλία γνώρισε ανασυγκρότηση της αγροτικής οικονομίας, ανάπτυξη μοναστηριών και εμπορικών πανηγύρεων. Για τον απλό κάτοικο της Λάρισας, των Τρικάλων ή του Αλμυρού, ο Ανώνυμος Φόλλις δεν ήταν απλώς ένα κέρμα αγοράς, αλλά και ένα ιερό φυλακτό: η μορφή του Χριστού Παντοκράτορα στον εμπροσθότυπο προσέδιδε ηθική και θρησκευτική εμπιστοσύνη στις καθημερινές συναλλαγές, ενώ συχνά τοποθετούνταν στα χέρια ή το στήθος των νεκρών κατά την ταφή.',
+        obverse:
+          'Προτομή του Χριστού Παντοκράτορα κατ’ ενώπιον με σταυροφόρο φωτοστέφανο, ευλογώντας με το δεξί χέρι και κρατώντας το Ευαγγέλιο με το αριστερό, πλαισιωμένη από τα ιερά μονογράμματα «IC» – «XC» (Ιησούς Χριστός). (Στην Τάξη C του Μιχαήλ Δ΄ απεικονίζεται όρθιος ο Χριστός Αντιφωνητής).',
+        reverse:
+          'Τάξη Α2 (Βασίλειος Β΄) & Τάξη D (Κωνσταντίνος Θ΄): Τετράστιχη επιγραφή «+IHSVS / XRISTVS / BASILEV / BASILE» (Ιησούς Χριστός, Βασιλεύς Βασιλευόντων) με σταυρούς, ρόδακες ή ημισέληνο. Τάξη Β (Ρωμανός Γ΄): Σταυρός σε τρεις βαθμίδες με «IS – XS / bAS-ILE / bAS-ILE». Τάξη C (Μιχαήλ Δ΄): Διάλιθος σταυρός με «IC – XC / NI – KA».',
+        excavationSites:
+          'Λάρισα (Φρούριο), Τρίκαλα, Φάρσαλα, Αλμυρός (Άλος) και μεσοβυζαντινά νεκροταφεία και μονές της Θεσσαλίας.'
+      },
+      {
+        slideNumber: 14,
+        type: 'coin',
+        eraId: 'middle-byzantine',
+        eraBadge: 'Μεσοβυζαντινή Περίοδος • 1059–1081 μ.Χ.',
+        dateRange: '1059–1081 μ.Χ.',
+        metalTag: 'Χαλκός • Υπογεγραμμένοι & Ανώνυμοι Φόλλεις (Τάξεις G, H, I)',
+        denomination: 'Χάλκινος Φόλλις',
+        title: 'Μεσοβυζαντινοί Φόλλεις Κωνσταντίνου Ι΄ Δούκα, Μιχαήλ Ζ΄ Δούκα & Νικηφόρου Γ΄ Βοτανειάτη',
+        subtitle: 'Η νομισματική κρίση του 11ου αιώνα και οι τελευταίες προκομνήνειες κοπές',
+        images: [
+          { file: 'Χάλκινος_Φόλλις_Κωνσταντίνου_Ι΄_..._5abeade6_2K.jpg', label: 'Χάλκινος Φόλλις Κωνσταντίνου Ι΄ Δούκα' },
+          { file: 'Βυζαντινό_χάλκινο_νόμισμα_Φόλλις_df55c61d_2K.jpg', label: 'Ανώνυμος Φόλλις Τέλους 11ου αι. (Τάξεις G–I)' }
+        ],
+        historyWhyHow:
+          'Μεταξύ 1059 και 1081 μ.Χ., η Βυζαντινή Αυτοκρατορία βίωσε βαθιά πολιτική, στρατιωτική και νομισματική κρίση (με αποκορύφωμα το Μαντζικέρτ το 1071 μ.Χ. και την υποτίμηση του χρυσού νομίσματος). Επί Κωνσταντίνου Ι΄ Δούκα (1059–1067 μ.Χ.) επανεμφανίστηκε στους χάλκινους φόλλεις η μορφή του αυτοκράτορα (συχνά μαζί με την αυτοκράτειρα Ευδοκία), ενώ επί Μιχαήλ Ζ΄ Δούκα (1071–1078 μ.Χ.) και Νικηφόρου Γ΄ Βοτανειάτη (1078–1081 μ.Χ.) κυκλοφόρησαν παράλληλα υπογεγραμμένοι φόλλεις και οι τελευταίοι Ανώνυμοι Φόλλεις (Τάξεις G, H, I), συχνά επιχτυπημένοι πάνω σε παλαιότερα, φθαρμένα νομίσματα λόγω έλλειψης χαλκού.',
+        everydayPeople:
+          'Η αστάθεια της περιόδου επηρέασε άμεσα την καθημερινότητα των Θεσσαλών: οι φορολογικές πιέσεις αυξήθηκαν, τα νομίσματα γίνονταν ελαφρύτερα και συχνά έφεραν ίχνη παλαιότερων τύπων από κάτω (επιχτυπήματα). Παρά τις δυσκολίες, οι αγρότες του θεσσαλικού κάμπου και οι έμποροι των παράλιων αγορών εξακολουθούσαν να χρησιμοποιούν τους χάλκινους φόλλεις στις τοπικές συναλλαγές, αναζητώντας σταθερότητα μέσα σε έναν κόσμο που άλλαζε.',
+        obverse:
+          'Κωνσταντίνος Ι΄ Δούκας: Προτομή του Χριστού Παντοκράτορα με σταυροφόρο φωτοστέφανο και «IC – XC». Τάξεις G–I (Μιχαήλ Ζ΄ / Νικηφόρος Γ΄): Προτομή του Χριστού ή της Θεοτόκου δεομένης («ΜΡ – ΘΥ»).',
+        reverse:
+          'Κωνσταντίνος Ι΄ Δούκας: Ο αυτοκράτορας όρθιος κατ’ ενώπιον (μόνος ή με την Ευδοκία), φορώντας στέμμα και λώρο, κρατώντας σταυρό/λάβαρο και ακακία ή σταυροφόρο σφαίρα. Νικηφόρος Γ΄ / Τάξεις H–I: Πατριαρχικός σταυρός με ανθισμένη βάση, ρόδακες και ημισέληνο ή τα γράμματα «C – Φ – Μ – Δ».',
+        excavationSites:
+          'Ανασκαφικά στρώματα του 11ου αιώνα στη Λάρισα, τα Τρίκαλα, τα Φάρσαλα, τον Αλμυρό και το Κάστρο Βελίκας.'
+      },
+      {
+        slideNumber: 15,
+        type: 'coin',
+        eraId: 'middle-byzantine',
+        eraBadge: 'Κομνήνεια Περίοδος • 1081–1118 μ.Χ.',
+        dateRange: '1081–1118 μ.Χ. (Μεταρρύθμιση 1092 μ.Χ.)',
+        metalTag: 'Χαλκός (Τεταρτηρόν / Νουμμίον) & Κράμα (Άσπρον Τραχύ)',
+        denomination: 'Χάλκινο Τεταρτηρόν & Μεταρρυθμισμένες Κοπές',
+        title: 'Η Μεταρρύθμιση του Αλεξίου Α΄ Κομνηνού (1092 μ.Χ.) & η Άμυνα της Λάρισας',
+        subtitle: 'Η νομισματική ανασυγκρότηση της αυτοκρατορίας και τα θεσσαλικά κάστρα',
+        images: [
+          { file: 'Bronze_coin_of_Alexios_Komnenos_4802680e_2K.jpg', label: 'Χάλκινο Νόμισμα Αλεξίου Α΄ Κομνηνού' }
+        ],
+        historyWhyHow:
+          'Ο Αλέξιος Α΄ Κομνηνός (1081–1118 μ.Χ.) συνδέθηκε άμεσα με τη Θεσσαλία: το 1082–1083 μ.Χ. οι Νορμανδοί του Βοημούνδου πολιόρκησαν επί έξι μήνες τη Λάρισα, και ο Αλέξιος Α΄ εκστράτευσε προσωπικά στη θεσσαλική πεδιάδα, απελευθερώνοντας την πόλη με στρατηγικό τέχνασμα. Το 1092 μ.Χ., ο αυτοκράτορας πραγματοποίησε μια ριζική νομισματική μεταρρύθμιση που έσωσε την αυτοκρατορική οικονομία: αντικατέστησε τον υποτιμημένο σόλιδο με το καθαρό χρυσό «υπέρπυρον» (20,5 καρατίων), εισήγαγε το κοίλο (σκυφάτο) «άσπρον τραχύ» από ήλεκτρο ή κράμα αργύρου-χαλκού (billon), και αντικατέστησε τον παλιό φόλλι με μικρότερα, εύχρηστα χάλκινα νομίσματα: το «τεταρτηρόν» και το «ημιτεταρτηρόν».',
+        everydayPeople:
+          'Για τους κατοίκους της Λάρισας, των Τρικάλων και των παραλίων του Αλμυρού (όπου οι Βενετοί έμποροι απέκτησαν εμπορικά προνόμια το 1082 μ.Χ. με χρυσόβουλλο του Αλεξίου Α΄), η μεταρρύθμιση του 1092 μ.Χ. έβαλε τέλος στο νομισματικό χάος. Τα νέα χάλκινα τεταρτηρά ήταν μικρότερα, πιο καλοκομμένα και σταθερής αποδοχής στις τοπικές αγορές, επιτρέποντας την άνθηση του εμπορίου ανάμεσα στη θεσσαλική ενδοχώρα και τα βενετικά εμπορικά πλοία στον Παγασητικό.',
+        obverse:
+          'Προτομή του Χριστού Παντοκράτορα με σταυροφόρο φωτοστέφανο («IC – XC»), ή πατριαρχικός / διάλιθος σταυρός με τα γράμματα «C – Φ – Μ – Δ» (Κύριε βοήθει Αλεξίῳ δεσπότῃ).',
+        reverse:
+          'Προτομή ή ολόσωμη μορφή του αυτοκράτορα Αλεξίου Α΄ Κομνηνού κατ’ ενώπιον, με διάλιθο στέμμα (στέμμα με πρεπενδούλια), χλαμύδα ή λώρο, κρατώντας σταυροφόρο σκήπτρο ή λάβαρο και σταυροφόρο σφαίρα, με επιγραφή «+ΑΛΕΞΙΩ ΔΕΣΠ».',
+        excavationSites:
+          'Λάρισα (στρώματα πολιορκίας και κομνήνειας ανοικοδόμησης), Αλμυρός (βενετική εμπορική αποικία), Τρίκαλα, Φάρσαλα και Δομοκός.'
+      },
+      {
+        slideNumber: 16,
+        type: 'coin',
+        eraId: 'frankish',
+        eraBadge: 'Λατινοκρατία / Φραγκοκρατία • 13ος–14ος αι. μ.Χ.',
+        dateRange: '1204–14ος αι. μ.Χ.',
+        metalTag: 'Κράμα Αργύρου-Χαλκού (Billon) & Καθαρός Χρυσός (24 καρατίων)',
+        denomination: 'Φράγκικο Τορνέζιο (Denier Tournois) & Βενετικό Χρυσό Δουκάτο',
+        title: 'Φράγκικο Τορνέζιο & Βενετικό Χρυσό Δουκάτο',
+        subtitle: 'Οι σταυροφορικές ηγεμονίες, το μεσογειακό εμπόριο και το κλείσιμο της διαδρομής',
+        images: [
+          { file: 'Fragkiko Tornezio.jpg', label: 'Φράγκικο Τορνέζιο (Denier Tournois)' },
+          { file: 'VenetikoDoukato.jpg', label: 'Βενετικό Χρυσό Δουκάτο (Zecchino)' }
+        ],
+        historyWhyHow:
+          'Μετά την άλωση της Κωνσταντινούπολης από τους Σταυροφόρους (1204 μ.Χ.), τμήματα της Θεσσαλίας περιήλθαν αρχικά στο Λατινικό Βασίλειο της Θεσσαλονίκης, αργότερα στο Δεσποτάτο της Ηπείρου / Ηγεμονία της Θεσσαλίας (Νέων Πατρών / Υπάτης), στους Καταλανούς (Δουκάτο Νέων Πατρών, 14ος αι.) και στη Σερβική αυτοκρατορία. Στον ελλαδικό χώρο, τα φραγκικά νομισματοκοπεία (Πριγκιπάτο της Αχαΐας στην Κλαρέντζα, Δουκάτο των Αθηνών στη Θήβα, Νέες Πάτρες) έκοψαν μαζικά το «τορνέζιο» (denier tournois, κατά το πρότυπο της γαλλικής πόλης Tours), ενώ από το 1284 μ.Χ. το βενετικό χρυσό δουκάτο (zecchino, 3,55 γρ. καθαρού χρυσού) κατέκτησε το διεθνές εμπόριο της Ανατολικής Μεσογείου.',
+        everydayPeople:
+          'Στη μεσαιωνική Θεσσαλία του 13ου και 14ου αιώνα, οι δύο αυτές νομισματικές όψεις αντικατόπτριζαν τις δύο όψεις της κοινωνίας: τα φράγκικα τορνέζια —λεπτά, ελαφριά νομίσματα από κράμα αργύρου και χαλκού— ήταν το καθημερινό νόμισμα των αγροτών, των τεχνιτών και των τοπικών πανηγύρεων, ενώ τα λαμπερά βενετικά χρυσά δουκάτα κυκλοφορούσαν στα χέρια των Βενετών εμπόρων του Παγασητικού, των φεουδαρχών και των μοναστηριών των Μετεώρων για μεγάλες αγορές, προίκες και θησαυρισμό.',
+        obverse:
+          'Φράγκικο Τορνέζιο: Ισοσκελής σταυρός στο κέντρο, περιβαλλόμενος από κυκλική λατινική επιγραφή με το όνομα και τον τίτλο του ηγεμόνα (π.χ. «+G. PRINCEPS ACH» Γουλιέλμος Βιλλεαρδουίνος ή «+GVI. DVX ATENES» Δούκας των Αθηνών). Βενετικό Δουκάτο: Ο Δόγης της Βενετίας γονατιστός λαμβάνει το λάβαρο της Δημοκρατίας από τον όρθιο Άγιο Μάρκο («SM VENETI» – «DVX»).',
+        reverse:
+          'Φράγκικο Τορνέζιο: Στυλιζαρισμένο κάστρο (το «châtel tournois», απεικόνιση της εκκλησίας του Αγίου Μαρτίνου της Tours) με επιγραφή «+CLARENTIA» (Κλαρέντζα) ή «+THEBANI CIVIS» (Θήβα). Βενετικό Δουκάτο: Ο Χριστός εντός ελλειψοειδούς δόξας (mandorla) περιβαλλόμενος από άστρα, με την επιγραφή «SIT T XPE DAT Q TV REGIS ISTE DVCAT».',
+        excavationSites:
+          'Κάστρα της Θεσσαλίας (Λάρισα, Τρίκαλα, Φάρσαλα, Δομοκός, Φανάρι Καρδίτσας), μονές και εμπορικοί κόμβοι γύρω από τον Παγασητικό κόλπο.'
+      },
+      {
+        type: 'gallery',
+        eraId: 'all',
+        eraBadge: 'Τοπίο & Μνημεία • Μουσειακή Έρευνα',
+        dateRange: '5ος αι. π.Χ. – 14ος αι. μ.Χ.',
+        title: 'Τοπίο, Μνημεία & Έρευνα',
+        subtitle: 'Από την ακρόπολη και το θέατρο στην προθήκη και στο μικροσκόπιο',
+        leadText:
+          'Η νομισματική συλλογή δεν είναι αποσπασμένη από τον χώρο της: οι ακροπόλεις, τα τείχη, τα θέατρα και οι πεδιάδες της Θεσσαλίας ορίζουν το πλαίσιο κυκλοφορίας των νομισμάτων. Σήμερα η μελέτη συνεχίζεται στο εργαστήριο, ενώ το κοινό συναντά τα ευρήματα στις μουσειακές προθήκες.',
+        gallery: [
+          { file: 'site_acropolis_hill.jpg', label: 'Ακρόπολη σε λόφο', caption: 'Φυσική οχύρωση πάνω από την πεδιάδα και τους δρόμους της.' },
+          { file: 'site_ruins_plain.jpg', label: 'Ερείπια στην πεδιάδα', caption: 'Κατοίκηση και καλλιέργεια σε άμεση σχέση.' },
+          { file: 'site_ruins_plain2.jpg', label: 'Θέση με θέα στην κοιλάδα', caption: 'Έλεγχος δρόμων και περασμάτων από την αρχαιότητα.' },
+          { file: 'site_mountain_pass.jpg', label: 'Ορεινό πέρασμα', caption: 'Τα περάσματα έλεγχαν το εμπόριο προς τη δυτική Θεσσαλία.' },
+          { file: 'site_ruins_trenches.jpg', label: 'Ερείπια και ανασκαφικές τομές', caption: 'Η έρευνα αποκαλύπτει τη διαδοχή των οικοδομικών φάσεων.' },
+          { file: 'site_theater.jpg', label: 'Αρχαίο θέατρο', caption: 'Δημόσιος χώρος συνάθροισης και πολιτισμού.' },
+          { file: 'site_citadel_walls.jpg', label: 'Τείχη ακρόπολης', caption: 'Οχύρωση και έλεγχος της γύρω περιοχής.' },
+          { file: 'res_numismatist.jpg', label: 'Μελέτη νομισμάτων', caption: 'Μικροσκόπιο, ζυγαριά και αρχεία στο εργαστήριο.' },
+          { file: 'museum_display.jpg', label: 'Μουσειακή προθήκη', caption: 'Τα ευρήματα εκτίθενται στο κοινό και μελετώνται εκ νέου.' }
+        ],
+        footnote: 'Οι εικόνες είναι ενδεικτικές αναπαραστάσεις τοπίων, μνημείων και εργαστηριακής μελέτης.'
+      },
+      {
+        slideNumber: 17,
+        type: 'summary',
+        eraId: 'all',
+        eraBadge: 'Συνοπτικός Πίνακας & Ανασκόπηση',
+        dateRange: '5ος αι. π.Χ. – 14ος αι. μ.Χ.',
+        title: 'Η Εξέλιξη του Χρήματος & της Κοινωνίας στη Θεσσαλία',
+        subtitle: 'Από τα αργυρά νομίσματα των αυτόνομων πόλεων στις μεσογειακές αυτοκρατορίες',
+        summaryRows: [
+          {
+            period: 'Κλασική (5ος–4ος αι. π.Χ.)',
+            coins: 'Αθηναϊκό Τετράδραχμο, Λάρισα, Φάρσαλα, Σκοτούσσα, Κραννών, Φερές, Τρίκκη, Βοιωτικό Κοινό',
+            standard: 'Αιγινητικός (τοπικός) & Αττικός (διεθνές εμπόριο)',
+            society: 'Αυτονομία πόλεων-κρατών, ιπποτροφία, εμπόριο θεσσαλικού σίτου, αναθήματα στη Φιλία Καρδίτσας.'
+          },
+          {
+            period: 'Ελληνιστική (3ος–1ος αι. π.Χ.)',
+            coins: 'Φίλιππος Β΄, Μ. Αλέξανδρος, Δημητριάδα, Κοινό Αιτωλών, Θεσσαλικό Κοινό, Περραιβοί, Μάγνητες',
+            standard: 'Αττικός, Αιτωλικός & εκτεταμένη χρήση χαλκού',
+            society: 'Εξάπλωση χάλκινων κερμάτων στις καθημερινές αγορές, μισθοδοσίες στρατών, ομοσπονδιακή συνείδηση.'
+          },
+          {
+            period: 'Ρωμαϊκή (1ος αι. π.Χ.–4ος αι. μ.Χ.)',
+            coins: 'Ιούλιος Καίσαρ (Φάρσαλα 48 π.Χ.), Ρωμαϊκά Δηνάρια, Κωνσταντίνος Α΄ ο Μέγας',
+            standard: 'Ενιαίο Αυτοκρατορικό Ρωμαϊκό Σύστημα',
+            society: 'Αγροτικές επαύλεις στον κάμπο, αυτοκρατορική φορολογία, μετάβαση στον χριστιανισμό.'
+          },
+          {
+            period: 'Πρωτοβυζαντινή (6ος αι. μ.Χ.)',
+            coins: 'Ιουστίνος Α΄ & Ιουστινιανός Α΄ (Χάλκινος Φόλλις «Μ» & Χρυσός Σόλιδος)',
+            standard: 'Αναστασιανή Μεταρρύθμιση (40 Νούμμια)',
+            society: 'Αστική και εκκλησιαστική ακμή των Φθιωτίδων Θηβών (Ν. Αγχίαλος) και οχύρωση πόλεων.'
+          },
+          {
+            period: 'Μεσοβυζαντινή (10ος–12ος αι. μ.Χ.)',
+            coins: 'Ανώνυμοι Φόλλεις (Βασίλειος Β΄–Νικηφόρος Γ΄), Κωνσταντίνος Ι΄, Αλέξιος Α΄ Κομνηνός',
+            standard: 'Ανώνυμοι Φόλλεις (Τάξεις A–I) & Μεταρρύθμιση 1092 μ.Χ.',
+            society: 'Θρησκευτική εικονογραφία (Χριστός Παντοκράτωρ), άμυνα Λάρισας (1082–83), βενετικό εμπόριο.'
+          },
+          {
+            period: 'Λατινοκρατία (13ος–14ος αι. μ.Χ.)',
+            coins: 'Φράγκικο Τορνέζιο (Denier Tournois) & Βενετικό Χρυσό Δουκάτο',
+            standard: 'Δυτικοευρωπαϊκό Billon & Καθαρός Χρυσός Βενετίας',
+            society: 'Σταυροφορικές ηγεμονίες, κάστρα της Θεσσαλίας και μεσογειακά δίκτυα συναλλαγών.'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * DECK: επίπεδη ακολουθία «όψεων» για άνετη ανάγνωση (χωρίς στρίμωγμα).
+     * Κάθε νόμισμα αναλύεται σε 2 διαδοχικές διαφάνειες:
+     *  - 'coin-visual'  → μεγάλη εικόνα + εικονογραφία (Γ) + ανασκαφική τεκμηρίωση (Δ)
+     *  - 'coin-context' → ιστορικές συνθήκες (Α) + καθημερινοί άνθρωποι (Β)
+     */
+    const DECK = [];
+    SLIDES.forEach((s, idx) => {
+      if (s.type === 'coin') {
+        DECK.push({ view: 'coin-visual', slide: s, slideIndex: idx });
+        DECK.push({ view: 'coin-context', slide: s, slideIndex: idx });
+      } else {
+        DECK.push({ view: s.type, slide: s, slideIndex: idx });
+      }
+    });
+
+    /**
+     * Κατάσταση Παρουσίασης
+     */
+    const state = {
+      currentSlide: 0,
+      selectedImageIndexBySlide: {}, // Διατηρεί ποια φωτογραφία προβάλλεται σε διαφάνειες με πολλαπλά νομίσματα
+      loadedFolderFiles: new Map()   // Αντιστοίχιση ονόματος αρχείου (lowercase) -> ObjectURL
+    };
+
+    /**
+     * Διαφυγή HTML
+     */
+    function esc(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Εμφάνιση διακριτικού μηνύματος (toast)
+     */
+    function showToast(message) {
+      const box = document.getElementById('toastNotice');
+      const txt = document.getElementById('toastText');
+      txt.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    /**
+     * Αντιστοίχιση αρχικών ονομάτων (όπως στα SLIDES) -> ενσωματωμένα αρχεία στον φάκελο images/
+     * Κάνει την παρουσίαση self-contained (χωρίς χειροκίνητη φόρτωση φακέλου).
+     */
+    const IMAGE_FILE_MAP = {
+      'Αθηναϊκό_τετράδραχμο_στη_Θεσσαλία_e73670d3_2K.jpg': 'athenian_tetradrachm.jpg',
+      'Larisa.jpg': 'larisa.jpg',
+      'Ancient_Larissa_coin_description_4ce2a358_2K.jpg': 'larisa_detail.jpg',
+      'Farsala.jpg': 'farsala.jpg',
+      'Coin_of_ancient_Pharsalos_ab7ae285_2K.jpg': 'farsala_detail.jpg',
+      'Skotoussa.jpg': 'skotoussa.jpg',
+      'Kranonas.jpg': 'kranonas.jpg',
+      'Ferres.jpg': 'ferres.jpg',
+      'Trikki.jpg': 'trikki.jpg',
+      'Αργυρός_στατήρας_Βοιωτικού_Κοινού_f8dac841_2K.jpg': 'boeotian_stater.jpg',
+      'FilliposB.jpg': 'philip_ii.jpg',
+      'MegasAlexander.jpg': 'alexander.jpg',
+      'Dimitrias.jpg': 'demetrias.jpg',
+      'Ancient_bronze_coin_of_Demetrias_bfd16097_2K.jpg': 'demetrias_detail.jpg',
+      'Silver_stater_of_Aetolian_League_7fe756c6_2K.jpg': 'aetolian_stater.jpg',
+      'ThessalianKoino.jpg': 'thessalian_koinon.jpg',
+      'Αργυρό_δίδραχμο_Θεσσαλίας_6de17196_2K.jpg': 'thessalian_didrachm.jpg',
+      'Χάλκινο_νόμισμα_Θεσσαλικού_Κοινού_8d446b1f_2K.jpg': 'thessalian_bronze.jpg',
+      'Ancient_silver_coin_description_4d80d02c_2K.jpg': 'perrhaebi_magnetes.jpg',
+      'Julius Ceasar.jpg': 'julius_caesar.jpg',
+      'Romi.jpg': 'roman_coin.jpg',
+      'Roman_bronze_coin_of_Constantine_dc7600dc_2K.jpg': 'constantine_bronze.jpg',
+      'Ioustinianos.jpg': 'justinian_solidus.jpg',
+      'Byzantine_bronze_follis_coin_des..._938175ff_2K.jpg': 'byzantine_follis_938175ff.jpg',
+      'Vizantio.jpg': 'anonymous_follis_a2.jpg',
+      'Romanus_III_bronze_follis_coin_7a8a5e8f_2K.jpg': 'anonymous_follis_b.jpg',
+      'Βυζαντινό_νόμισμα_Μιχαήλ_Δ΄_79a64f7f_2K.jpg': 'anonymous_follis_c.jpg',
+      'Βυζαντινό_νόμισμα_Κωνσταντίνου_Θ΄_6dcd9a02_2K.jpg': 'anonymous_follis_d.jpg',
+      'Χάλκινος_Φόλλις_Κωνσταντίνου_Ι΄_..._5abeade6_2K.jpg': 'constantine_x_follis.jpg',
+      'Βυζαντινό_χάλκινο_νόμισμα_Φόλλις_df55c61d_2K.jpg': 'anonymous_follis_gi.jpg',
+      'Bronze_coin_of_Alexios_Komnenos_4802680e_2K.jpg': 'alexios_bronze.jpg',
+      'Fragkiko Tornezio.jpg': 'frankish_tornese.jpg',
+      'VenetikoDoukato.jpg': 'venetian_ducat.jpg'
+    };
+
+    /**
+     * Αντιπροσωπευτικά νομίσματα για τις λωρίδες εισαγωγής/σύνοψης
+     */
+    const STRIP_COINS = [
+      { file: 'Αθηναϊκό_τετράδραχμο_στη_Θεσσαλία_e73670d3_2K.jpg', label: 'Αθηναϊκό τετράδραχμο', caption: 'Κλασική' },
+      { file: 'Larisa.jpg', label: 'Δραχμή Λάρισας', caption: 'Λάρισα' },
+      { file: 'FilliposB.jpg', label: 'Φίλιππος Β΄', caption: 'Ελληνιστική' },
+      { file: 'ThessalianKoino.jpg', label: 'Θεσσαλικό Κοινό', caption: 'Κοινό' },
+      { file: 'Ioustinianos.jpg', label: 'Σόλιδος Ιουστινιανού', caption: 'Πρωτοβυζαντινή' },
+      { file: 'Vizantio.jpg', label: 'Ανώνυμος φόλλις', caption: 'Μεσοβυζαντινή' },
+      { file: 'VenetikoDoukato.jpg', label: 'Βενετικό δουκάτο', caption: 'Φραγκοκρατία' }
+    ];
+
+    /**
+     * Εύρεση URL εικόνας: φορτωμένος φάκελος -> ενσωματωμένο ./images/ -> τοπικό μονοπάτι
+     */
+    function resolveImageSource(filename) {
+      const lowerTarget = filename.toLowerCase();
+
+      // 1. Ακριβής αναζήτηση στον φορτωμένο φάκελο
+      if (state.loadedFolderFiles.has(lowerTarget)) {
+        return { src: state.loadedFolderFiles.get(lowerTarget), fromFolder: true };
+      }
+
+      // 2. Συντετμημένα ονόματα με '...' -> prefix/suffix
+      if (lowerTarget.includes('...')) {
+        const parts = lowerTarget.split('...');
+        const prefix = parts[0];
+        const suffix = parts[parts.length - 1];
+        for (const [key, url] of state.loadedFolderFiles.entries()) {
+          if (key.startsWith(prefix) && key.endsWith(suffix)) {
+            return { src: url, fromFolder: true };
+          }
+        }
+      }
+
+      // 3. Ενσωματωμένο τοπικό αρχείο στον φάκελο images/
+      const mapped = IMAGE_FILE_MAP[filename] || filename;
+      return {
+        src: `./images/${encodeURIComponent(mapped)}`,
+        mappedFile: mapped,
+        fromFolder: false
+      };
+    }
+
+    /**
+     * Διαχείριση μαζικής φόρτωσης του φακέλου εικόνων (My research)
+     */
+    document.getElementById('folderInput').addEventListener('change', (e) => {
+      try {
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+
+        // Απελευθέρωση παλαιών ObjectURLs
+        for (const oldUrl of state.loadedFolderFiles.values()) {
+          URL.revokeObjectURL(oldUrl);
+        }
+        state.loadedFolderFiles.clear();
+
+        let imageCount = 0;
+        for (const file of files) {
+          if (file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name)) {
+            state.loadedFolderFiles.set(file.name.toLowerCase(), URL.createObjectURL(file));
+            imageCount += 1;
+          }
+        }
+
+        const labelEl = document.getElementById('folderLoadText');
+        labelEl.textContent = `Φορτώθηκαν ${imageCount} εικόνες`;
+        showToast(`Συνδέθηκαν επιτυχώς ${imageCount} εικόνες από τον τοπικό φάκελο! Οι φωτογραφίες των νομισμάτων είναι πλέον ενεργές σε όλες τις διαφάνειες.`);
+        renderSlide();
+      } catch (err) {
+        console.error('Σφάλμα φόρτωσης φακέλου:', err);
+        showToast('Παρουσιάστηκε σφάλμα κατά την ανάγνωση του φακέλου εικόνων.');
+      }
+    });
+
+    /**
+     * Χειρισμός σφάλματος φόρτωσης εικόνας όταν δεν έχει επιλεγεί ακόμη ο τοπικός φάκελος
+     */
+    window.onCoinImgError = function(imgEl) {
+      imgEl.classList.add('hidden');
+      const wrapper = imgEl.parentElement;
+      if (wrapper) {
+        const placeholder = wrapper.querySelector('.coin-missing-guide');
+        if (placeholder) placeholder.classList.remove('hidden');
+      }
+    };
+
+    /**
+     * Lightbox εικόνων: μεγέθυνση στο ίδιο παράθυρο (χωρίς νέα καρτέλα / παράθυρο).
+     * 1ο κλικ στην εικόνα = μεγέθυνση. 2ο κλικ (οπουδήποτε) ή Esc = επιστροφή.
+     */
+    let lastLightboxTrigger = null;
+
+    function isLightboxOpen() {
+      const box = document.getElementById('imgLightbox');
+      return !!box && !box.classList.contains('hidden');
+    }
+
+    window.openLightbox = function(imgEl) {
+      const box = document.getElementById('imgLightbox');
+      const target = document.getElementById('imgLightboxImg');
+      const caption = document.getElementById('imgLightboxCaption');
+      if (!box || !target || !imgEl) return;
+
+      const src = imgEl.currentSrc || imgEl.getAttribute('src');
+      if (!src) return;
+
+      const label = imgEl.dataset.label || imgEl.alt || '';
+      target.src = src;
+      target.alt = label;
+      if (caption) caption.textContent = label;
+
+      lastLightboxTrigger = imgEl;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      try { box.focus({ preventScroll: true }); } catch (_) { box.focus(); }
+    };
+
+    window.closeLightbox = function() {
+      const box = document.getElementById('imgLightbox');
+      if (!box || box.classList.contains('hidden')) return;
+
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+      document.body.style.overflow = '';
+
+      if (lastLightboxTrigger && document.contains(lastLightboxTrigger)) {
+        try { lastLightboxTrigger.focus({ preventScroll: true }); } catch (_) { lastLightboxTrigger.focus(); }
+      }
+      lastLightboxTrigger = null;
+    };
+
+    /**
+     * Πληκτρολόγιο στις κάρτες εικόνων: Enter/Space = μεγέθυνση
+     */
+    window.lightboxKeydown = function(e, imgEl) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(imgEl);
+      }
+    };
+
+    /**
+     * Αλλαγή ενεργής φωτογραφίας μέσα σε μία διαφάνεια με πολλαπλά νομίσματα
+     */
+    window.selectSlideImage = function(slideKey, imgIdx) {
+      // slideKey = slide.slideNumber → η επιλογή μοιράζεται και στις δύο όψεις του ίδιου νομίσματος
+      state.selectedImageIndexBySlide[slideKey] = imgIdx;
+      renderSlide();
+    };
+
+    /**
+     * Μετάβαση σε συγκεκριμένη διαφάνεια
+     */
+    window.goToSlide = function(idx) {
+      if (idx >= 0 && idx < DECK.length) {
+        state.currentSlide = idx;
+        closeDrawer();
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    /**
+     * Μετάβαση στην πρώτη διαφάνεια μιας ιστορικής περιόδου
+     */
+    window.goToEra = function(eraId) {
+      const targetIdx = DECK.findIndex(e => e.slide.eraId === eraId);
+      if (targetIdx !== -1) {
+        goToSlide(targetIdx);
+      }
+    };
+
+    /**
+     * Λωρίδα αντιπροσωπευτικών νομισμάτων (κοινή για εισαγωγή & σύνοψη)
+     */
+    function coinStripHtml(items) {
+      const cells = items.map((it) => {
+        const r = resolveImageSource(it.file);
+        return `
+          <figure class="coin-strip-item">
+            <div class="coin-strip-imgwrap">
+              <img src="${r.src}" alt="${esc(it.label)}" title="${esc(it.label)}" onerror="onCoinImgError(this)" />
+            </div>
+            <figcaption>${esc(it.caption)}</figcaption>
+          </figure>
+        `;
+      }).join('');
+      return `<div class="coin-strip">${cells}</div>`;
+    }
+
+    /**
+     * Απόδοση της Εισαγωγικής Διαφάνειας (Slide 1)
+     */
+    function renderIntroSlide(slide) {
+      const eraCards = HISTORICAL_ERAS.map(era => {
+        const firstDeckIdx = DECK.findIndex(e => e.slide.eraId === era.id);
+        const slideNum = firstDeckIdx >= 0 ? firstDeckIdx + 1 : 2;
+        return `
+          <button
+            type="button"
+            onclick="goToEra('${era.id}')"
+            class="text-left group rounded-2xl bg-[#1b1916] hover:bg-[#23201b] border border-white/10 hover:border-[#d4af37]/50 p-4 transition cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider" style="color: ${era.color}">
+                  ${esc(era.name)}
+                </span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-[#c2b9aa] group-hover:text-[#d4af37]">
+                  Διαφάνεια ${slideNum} →
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-[#f4efe6] mb-1.5">${esc(era.years)}</div>
+              <p class="text-xs leading-relaxed text-[#c2b9aa]">
+                ${esc(era.description)}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="slide-animate space-y-6">
+          <!-- Κεντρικό Μουσειακό Πάνελ Τίτλου -->
+          <div class="rounded-3xl bg-[#1b1916] border border-[#d4af37]/30 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full border border-[#d4af37]/10 pointer-events-none"></div>
+            <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full border border-[#d4af37]/15 pointer-events-none"></div>
+
+            <div class="max-w-4xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#e6cb73] text-xs font-semibold mb-4">
+                <span>Διαφάνεια 1 / ${DECK.length}</span>
+                <span>•</span>
+                <span>${esc(slide.dateRange)}</span>
+              </div>
+
+              <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#f4efe6] leading-tight">
+                ${esc(slide.title)}
+              </h2>
+              <p class="font-academic italic text-lg sm:text-2xl text-[#e6cb73] mt-2">
+                ${esc(slide.subtitle)}
+              </p>
+
+              <p class="mt-5 text-sm sm:text-base leading-relaxed text-[#dfd7c8]">
+                ${esc(slide.leadText)}
+              </p>
+
+              <div class="mt-5 rounded-2xl bg-[#12110f]/90 border border-[#d4af37]/25 p-4 text-xs sm:text-sm leading-relaxed text-[#c2b9aa]">
+                <strong class="text-[#d4af37]">Επιστημονική Μεθοδολογία:</strong> ${esc(slide.methodNote)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Αντιπροσωπευτικά νομίσματα ανά εποχή -->
+          <div class="rounded-3xl bg-[#1b1916] border border-[#d4af37]/25 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-1 px-1">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#f4efe6]">Αντιπροσωπευτικά Νομίσματα ανά Εποχή</h3>
+              <span class="text-[11px] text-[#c2b9aa]">Επτά σταθμοί νομισματοκοπίας</span>
+            </div>
+            ${coinStripHtml(STRIP_COINS)}
+          </div>
+
+          <!-- Οι 6 Ιστορικές Περίοδοι -->
+          <div>
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f4efe6]">
+                Οι 6 Μεγάλες Ιστορικές Περίοδοι της Παρουσίασης
+              </h3>
+              <span class="text-xs text-[#c2b9aa]">Επιλέξτε περίοδο για άμεση μετάβαση</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${eraCards}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Απόδοση της 1ης όψης νομίσματος: μεγάλη εικόνα + εικονογραφία (Γ) + ανασκαφή (Δ)
+     */
+    function renderCoinVisualSlide(slide, displayNumber) {
+      const selectedImgIdx = state.selectedImageIndexBySlide[slide.slideNumber] || 0;
+      const activeImageObj = slide.images[selectedImgIdx] || slide.images[0];
+      const resolved = resolveImageSource(activeImageObj.file);
+
+      // Γκαλερί μικρογραφιών: όλες οι όψεις ορατές, κλικ για μεγέθυνση στη βιτρίνα
+      const thumbsHtml = slide.images.length > 1
+        ? `
+          <div class="coin-gallery" role="tablist" aria-label="Όψεις νομίσματος">
+            ${slide.images.map((imgItem, idx) => {
+              const r = resolveImageSource(imgItem.file);
+              const isActive = idx === selectedImgIdx;
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  onclick="selectSlideImage(${slide.slideNumber}, ${idx})"
+                  class="coin-thumb ${isActive ? 'coin-thumb--active' : ''}"
+                  title="${esc(imgItem.label)}"
+                >
+                  <img src="${r.src}" alt="${esc(imgItem.label)}" onerror="onCoinImgError(this)" />
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `
+        : '';
+
+      return `
+        <article class="slide-animate coin-article rounded-3xl bg-[#1b1916] border border-[#d4af37]/25 shadow-2xl overflow-hidden">
+          <!-- Επικεφαλίδα Διαφάνειας -->
+          <div class="coin-head bg-gradient-to-r from-[#171512] via-[#211d17] to-[#171512] border-b border-[#d4af37]/20 px-5 py-3.5 sm:px-8 sm:py-4">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#d4af37] text-[#12110f]">
+                Διαφάνεια ${displayNumber} / ${DECK.length} · Το Νόμισμα
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#24211c] text-[#e6cb73] border border-[#d4af37]/30">
+                ${esc(slide.eraBadge)}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-[#c8d0d8] border border-white/10">
+                ${esc(slide.metalTag)}
+              </span>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4efe6] leading-tight">
+              ${esc(slide.title)}
+            </h2>
+            <p class="font-academic italic text-base sm:text-lg text-[#e6cb73] mt-0.5">
+              ${esc(slide.subtitle)}
+            </p>
+          </div>
+
+          <!-- Κύριο Πλέγμα 12 Στηλών -->
+          <div class="coin-grid p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            
+            <!-- Αριστερή Στήλη (7/12): Μεγάλη προβολή νομίσματος & ανασκαφική τεκμηρίωση -->
+            <div class="coin-media-col lg:col-span-7 space-y-5">
+              <!-- Σκηνή Νομίσματος -->
+              <div class="coin-frame rounded-2xl bg-[#12110f] border border-[#d4af37]/25 p-4">
+                <div class="flex items-center justify-between gap-2 mb-2.5 text-[11px] text-[#c2b9aa]">
+                  <span class="font-semibold text-[#d4af37] uppercase tracking-wider">Ονομαστική Αξία</span>
+                  <span class="font-medium text-[#f4efe6]">${esc(slide.denomination)}</span>
+                </div>
+
+                <div class="coin-stage relative rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden p-3">
+                  <img
+                    src="${resolved.src}"
+                    alt="${esc(activeImageObj.label)}"
+                    class="coin-hero-img"
+                    onerror="onCoinImgError(this)"
+                  />
+
+                  <!-- Οδηγός όταν δεν έχει φορτωθεί ακόμη ο τοπικός φάκελος -->
+                  <div class="coin-missing-guide hidden text-center p-4 max-w-sm space-y-2.5">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center font-display text-xl font-bold text-[#d4af37]">
+                      ${slide.slideNumber}
+                    </div>
+                    <p class="text-xs font-semibold text-[#e6cb73]">
+                      Αναμενόμενο αρχείο εικόνας:
+                    </p>
+                    <code class="block text-[11px] break-all bg-black/50 px-2.5 py-1.5 rounded-lg border border-white/10 text-[#f4efe6]">
+                      ${esc(activeImageObj.file)}
+                    </code>
+                    <p class="text-[11px] text-[#c2b9aa] leading-relaxed">
+                      Πατήστε <strong>«Φόρτωση Φακέλου Εικόνων (My research)»</strong> στην κορυφή της οθόνης για να εμφανιστούν αυτόματα όλες οι φωτογραφίες του φακέλου σας.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Επιλογέας πολλαπλών αρχείων (όπου υπάρχουν) -->
+                ${thumbsHtml}
+
+                <div class="mt-2.5 flex items-center justify-between text-[11px] text-[#c2b9aa] pt-2 border-t border-white/10">
+                  <span class="truncate" title="${esc(activeImageObj.file)}">Αρχείο: <code class="text-[#e6cb73]">${esc(activeImageObj.file)}</code></span>
+                  <span class="shrink-0 ml-2 px-2 py-0.5 rounded bg-white/5 text-[10px]">
+                    ${resolved.fromFolder ? 'Συνδεδεμένο' : 'Ενσωματωμένο'}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Άξονας Δ: Ανασκαφική Τεκμηρίωση στη Θεσσαλία -->
+              <div class="rounded-2xl bg-[#24211c]/80 border border-[#b87333]/35 p-4 sm:p-5">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#b87333]/25 text-[#e6a972] border border-[#b87333]/40">
+                    Δ
+                  </span>
+                  <h3 class="font-display text-lg font-bold text-[#f4efe6]">
+                    Ανασκαφική Τεκμηρίωση στη Θεσσαλία
+                  </h3>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed text-[#dfd7c8]">
+                  ${esc(slide.excavationSites)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Δεξιά Στήλη (5/12): Εικονογραφία & Νομισματική Ανάλυση (Άξονας Γ) -->
+            <div class="coin-text-col lg:col-span-5 space-y-4">
+              <!-- Άξονας Γ: Εικονογραφία & Νομισματική Ανάλυση -->
+              <div class="rounded-2xl bg-[#161411] border border-white/15 p-4 sm:p-5">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white/10 text-[#c8d0d8] border border-white/20">
+                    Γ
+                  </span>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f4efe6]">
+                    Εικονογραφία &amp; Νομισματική Ανάλυση
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                  <div class="rounded-xl bg-[#1b1916] border border-white/10 p-4 sm:p-5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#d4af37] mb-2">
+                      Εμπροσθότυπος
+                    </div>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#dfd7c8]">
+                      ${esc(slide.obverse)}
+                    </p>
+                  </div>
+
+                  <div class="rounded-xl bg-[#1b1916] border border-white/10 p-4 sm:p-5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#c8d0d8] mb-2">
+                      Οπισθότυπος
+                    </div>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#dfd7c8]">
+                      ${esc(slide.reverse)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Απόδοση της 2ης όψης νομίσματος: Ιστορικές συνθήκες (Α) & Καθημερινοί Άνθρωποι (Β)
+     */
+    function renderCoinContextSlide(slide, displayNumber) {
+      const selectedImgIdx = state.selectedImageIndexBySlide[slide.slideNumber] || 0;
+      const activeImageObj = slide.images[selectedImgIdx] || slide.images[0];
+      const resolved = resolveImageSource(activeImageObj.file);
+
+      const thumbsHtml = slide.images.length > 1
+        ? `
+          <div class="coin-gallery mt-3" role="tablist" aria-label="Όψεις νομίσματος">
+            ${slide.images.map((imgItem, idx) => {
+              const r = resolveImageSource(imgItem.file);
+              const isActive = idx === selectedImgIdx;
+              return `
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  onclick="selectSlideImage(${slide.slideNumber}, ${idx})"
+                  class="coin-thumb ${isActive ? 'coin-thumb--active' : ''}"
+                  title="${esc(imgItem.label)}"
+                >
+                  <img src="${r.src}" alt="${esc(imgItem.label)}" onerror="onCoinImgError(this)" />
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `
+        : '';
+
+      return `
+        <article class="slide-animate coin-article rounded-3xl bg-[#1b1916] border border-[#d4af37]/25 shadow-2xl overflow-hidden">
+          <!-- Επικεφαλίδα Διαφάνειας -->
+          <div class="coin-head bg-gradient-to-r from-[#171512] via-[#211d17] to-[#171512] border-b border-[#d4af37]/20 px-5 py-3.5 sm:px-8 sm:py-4">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#d4af37] text-[#12110f]">
+                Διαφάνεια ${displayNumber} / ${DECK.length} · Ιστορία &amp; Άνθρωποι
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#24211c] text-[#e6cb73] border border-[#d4af37]/30">
+                ${esc(slide.eraBadge)}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-[#c8d0d8] border border-white/10">
+                ${esc(slide.dateRange)}
+              </span>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f4efe6] leading-tight">
+              ${esc(slide.title)}
+            </h2>
+            <p class="font-academic italic text-base sm:text-lg text-[#e6cb73] mt-0.5">
+              ${esc(slide.subtitle)}
+            </p>
+          </div>
+
+          <div class="coin-grid p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+            <!-- Αριστερή στήλη (4/12): Υποστηρικτική εικόνα + γρήγορα στοιχεία -->
+            <div class="coin-media-col lg:col-span-4 space-y-4">
+              <div class="coin-frame rounded-2xl bg-[#12110f] border border-[#d4af37]/25 p-3 sm:p-4">
+                <div class="coin-stage relative rounded-2xl border border-white/10 flex items-center justify-center overflow-hidden p-3">
+                  <img
+                    src="${resolved.src}"
+                    alt="${esc(activeImageObj.label)}"
+                    class="coin-hero-img"
+                    onerror="onCoinImgError(this)"
+                  />
+                  <div class="coin-missing-guide hidden text-center p-4 max-w-sm space-y-2.5">
+                    <p class="text-xs font-semibold text-[#e6cb73]">Αναμενόμενο αρχείο εικόνας:</p>
+                    <code class="block text-[11px] break-all bg-black/50 px-2.5 py-1.5 rounded-lg border border-white/10 text-[#f4efe6]">
+                      ${esc(activeImageObj.file)}
+                    </code>
+                  </div>
+                </div>
+                ${thumbsHtml}
+              </div>
+
+              <div class="rounded-2xl bg-[#24211c]/80 border border-[#d4af37]/25 p-4 space-y-2 text-sm text-[#dfd7c8]">
+                <div><span class="text-[#d4af37] font-semibold">Ονομαστική αξία:</span> ${esc(slide.denomination)}</div>
+                <div><span class="text-[#d4af37] font-semibold">Μέταλλο / Κανόνας:</span> ${esc(slide.metalTag)}</div>
+                <div><span class="text-[#d4af37] font-semibold">Χρονολογία:</span> ${esc(slide.dateRange)}</div>
+              </div>
+            </div>
+
+            <!-- Δεξιά στήλη (8/12): Άξονες Α & Β με άνετη τυπογραφία -->
+            <div class="coin-text-col lg:col-span-8 space-y-5">
+              <!-- Άξονας Α: Ιστορική Περίοδος & Συνθήκες Κοπής -->
+              <div class="rounded-2xl bg-[#161411] border border-[#d4af37]/25 p-5 sm:p-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#d4af37]/20 text-[#e6cb73] border border-[#d4af37]/40">Α</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f4efe6]">
+                    Ιστορική Περίοδος &amp; Συνθήκες Κοπής
+                  </h3>
+                </div>
+                <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-[#e5ded2]">
+                  ${esc(slide.historyWhyHow)}
+                </p>
+              </div>
+
+              <!-- Άξονας Β: Ο Ρόλος των Καθημερινών Ανθρώπων -->
+              <div class="rounded-2xl bg-[#211e18] border border-[#e6cb73]/30 p-5 sm:p-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#e6cb73]/20 text-[#f3df9b] border border-[#e6cb73]/40">Β</span>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[#f4efe6]">
+                    Ο Ρόλος των Καθημερινών Ανθρώπων
+                  </h3>
+                </div>
+                <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-[#e5ded2]">
+                  ${esc(slide.everydayPeople)}
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Απόδοση Θεματικής Διαφάνειας Εικόνων (Ανασκαφές / Ζωή / Τοπίο)
+     */
+    function renderGallerySlide(slide, displayNumber) {
+      const cards = slide.gallery.map((item) => {
+        const resolved = resolveImageSource(item.file);
+        return `
+          <figure class="group rounded-2xl overflow-hidden bg-[#1b1916] border border-white/10 hover:border-[#d4af37]/45 transition">
+            <div class="relative aspect-video overflow-hidden bg-black/50">
+              <img
+                src="${resolved.src}"
+                alt="${esc(item.label)}"
+                data-label="${esc(item.label)}"
+                loading="lazy"
+                role="button"
+                tabindex="0"
+                title="Κλικ για μεγέθυνση"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.04] cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
+                onclick="openLightbox(this)"
+                onkeydown="lightboxKeydown(event, this)"
+                onerror="onCoinImgError(this)"
+              />
+              <div class="coin-missing-guide hidden absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                <p class="text-xs font-semibold text-[#e6cb73] mb-1">Αναμενόμενο αρχείο:</p>
+                <code class="text-[11px] break-all bg-black/50 px-2 py-1 rounded border border-white/10 text-[#f4efe6]">${esc(item.file)}</code>
+              </div>
+              <span
+                class="pointer-events-none absolute top-2 right-2 w-7 h-7 rounded-lg bg-black/65 border border-white/20 text-[#f4efe6] flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
+                aria-hidden="true"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 4H4v6M14 20h6v-6M4 4l7 7M20 20l-7-7" />
+                </svg>
+              </span>
+            </div>
+            <figcaption class="p-3 sm:p-3.5">
+              <div class="text-xs sm:text-sm font-semibold text-[#f4efe6] leading-snug">${esc(item.label)}</div>
+              <p class="mt-1 text-[11px] sm:text-xs leading-relaxed text-[#c2b9aa]">${esc(item.caption)}</p>
+            </figcaption>
+          </figure>
+        `;
+      }).join('');
+
+      return `
+        <div class="slide-animate space-y-4 sm:space-y-5">
+          <div class="rounded-3xl bg-[#1b1916] border border-[#d4af37]/30 p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2 mb-2.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#e6cb73] text-[11px] font-semibold">
+                <span>Διαφάνεια ${displayNumber} / ${DECK.length}</span>
+                <span>•</span>
+                <span>${esc(slide.dateRange)}</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#c2b9aa] text-[11px]">${esc(slide.eraBadge)}</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#f4efe6] leading-tight">${esc(slide.title)}</h2>
+            <p class="font-academic italic text-base sm:text-xl text-[#e6cb73] mt-1.5">${esc(slide.subtitle)}</p>
+            <p class="mt-3 text-sm sm:text-base leading-relaxed text-[#dfd7c8]">${esc(slide.leadText)}</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            ${cards}
+          </div>
+
+          ${slide.footnote ? `<p class="text-[11px] sm:text-xs leading-relaxed text-[#8f8677] px-1">${esc(slide.footnote)}</p>` : ''}
+        </div>
+      `;
+    }
+
+    /**
+     * Απόδοση Τελικής Διαφάνειας Επίλογου & Σύνοψης
+     */
+    function renderSummarySlide(slide) {
+      const rowsHtml = slide.summaryRows.map((row, index) => `
+        <tr class="border-b border-white/10 hover:bg-white/[0.03] transition">
+          <td class="py-3 px-4 text-xs sm:text-sm font-bold text-[#e6cb73] align-top whitespace-nowrap">
+            ${index + 1}. ${esc(row.period)}
+          </td>
+          <td class="py-3 px-4 text-xs sm:text-sm text-[#f4efe6] align-top leading-relaxed">
+            ${esc(row.coins)}
+          </td>
+          <td class="py-3 px-4 text-xs sm:text-sm text-[#c8d0d8] align-top leading-relaxed">
+            ${esc(row.standard)}
+          </td>
+          <td class="py-3 px-4 text-xs sm:text-sm text-[#dfd7c8] align-top leading-relaxed">
+            ${esc(row.society)}
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="slide-animate rounded-3xl bg-[#1b1916] border border-[#d4af37]/30 p-6 sm:p-8 shadow-2xl space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[#e6cb73] text-xs font-semibold mb-2">
+                <span>Διαφάνεια ${DECK.length} / ${DECK.length}</span>
+                <span>•</span>
+                <span>${esc(slide.eraBadge)}</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#f4efe6]">
+                ${esc(slide.title)}
+              </h2>
+              <p class="font-academic italic text-base sm:text-xl text-[#e6cb73] mt-1">
+                ${esc(slide.subtitle)}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="goToSlide(0)"
+                class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#24211c] hover:bg-[#2f2b24] text-[#f4efe6] border border-white/15 transition cursor-pointer"
+              >
+                ↺ Επιστροφή στην Αρχή
+              </button>
+            </div>
+          </div>
+
+          <!-- Λωρίδα αντιπροσωπευτικών νομισμάτων -->
+          <div class="rounded-2xl bg-[#12110f] border border-[#d4af37]/25 p-3 sm:p-4">
+            ${coinStripHtml(STRIP_COINS)}
+          </div>
+
+          <!-- Συγκριτικός Χρονολογικός Πίνακας -->
+          <div class="overflow-x-auto rounded-2xl border border-white/15 bg-[#12110f]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#24211c] text-[#d4af37] text-xs uppercase tracking-wider border-b border-white/15">
+                  <th class="py-3 px-4">Ιστορική Περίοδος</th>
+                  <th class="py-3 px-4">Αντιπροσωπευτικές Κοπές</th>
+                  <th class="py-3 px-4">Νομισματικός Κανόνας / Σύστημα</th>
+                  <th class="py-3 px-4">Κοινωνική &amp; Οικονομική Λειτουργία</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Εργαλείο Φόρτωσης Τοπικού Φακέλου -->
+          <div class="rounded-2xl bg-[#24211c]/80 border border-[#d4af37]/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="font-display text-lg font-bold text-[#f4efe6]">
+                Ενσωμάτωση Φωτογραφιών Αρχείου (My research)
+              </h3>
+              <p class="text-xs text-[#c2b9aa] leading-relaxed">
+                Αν δεν έχετε φορτώσει ακόμη τον φάκελο <code class="text-[#e6cb73]">D:\CoinsSkotoussa\My research</code>, μπορείτε προαιρετικά να τον επιλέξετε από το κουμπί στην επάνω μπάρα για να χρησιμοποιήσετε τις δικές σας φωτογραφίες (οι ενσωματωμένες εικόνες στον φάκελο <code class="text-[#e6cb73]">images/</code> φορτώνουν ήδη αυτόματα).
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="document.getElementById('folderInput').click()"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#d4af37] hover:bg-[#e5c14b] text-[#12110f] transition cursor-pointer shrink-0"
+            >
+              Επιλογή Φακέλου Εικόνων
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Ενημέρωση της μπάρας εποχών και του πλευρικού ευρετηρίου
+     */
+    function renderNavigationUI() {
+      const entry = DECK[state.currentSlide];
+      const slide = entry.slide;
+      const total = DECK.length;
+
+      // Progress bar & Badge
+      const progressPct = ((state.currentSlide + 1) / total) * 100;
+      document.getElementById('progressBar').style.width = `${progressPct}%`;
+      document.getElementById('slideBadge').textContent = `${state.currentSlide + 1} / ${total}`;
+
+      // Τίτλος κεφαλίδας (με σαφή ένδειξη όψης για τα νομίσματα)
+      const viewLabel =
+        entry.view === 'coin-visual' ? ' • Το Νόμισμα'
+        : entry.view === 'coin-context' ? ' • Ιστορία & Άνθρωποι'
+        : entry.view === 'gallery' ? ' • Εικόνες & Τεκμήρια'
+        : '';
+      document.getElementById('headerSlideTitle').textContent = `${slide.title}${viewLabel}`;
+
+      // Badge παρουσίασης (πλωτά χειριστήρια)
+      const presentBadgeEl = document.getElementById('presentBadge');
+      if (presentBadgeEl) presentBadgeEl.textContent = `${state.currentSlide + 1} / ${total}`;
+
+      // Κουμπιά Προηγούμενη / Επόμενη
+      document.getElementById('btnPrev').disabled = state.currentSlide === 0;
+      document.getElementById('btnNext').disabled = state.currentSlide === total - 1;
+
+      // Γραμμή ιστορικών περιόδων
+      const eraStripEl = document.getElementById('eraStrip');
+      eraStripEl.innerHTML = HISTORICAL_ERAS.map(era => {
+        const isActive = slide.eraId === era.id;
+        return `
+          <button
+            type="button"
+            onclick="goToEra('${era.id}')"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition cursor-pointer border shrink-0 ${
+              isActive
+                ? 'bg-[#d4af37]/20 text-[#e6cb73] border-[#d4af37]/60 font-semibold'
+                : 'bg-[#1b1916] hover:bg-[#24211c] text-[#c2b9aa] border-white/10'
+            }"
+          >
+            ${esc(era.name)}
+          </button>
+        `;
+      }).join('');
+
+      // Λίστα στο Timeline Drawer (μία καταχώριση ανά αρχική διαφάνεια)
+      const drawerListEl = document.getElementById('drawerList');
+      drawerListEl.innerHTML = SLIDES.map((s, idx) => {
+        const deckIdx = DECK.findIndex(e => e.slideIndex === idx && e.view !== 'coin-context');
+        const isCurrent = entry.slideIndex === idx;
+        const kindLabel =
+          s.type === 'coin' ? 'Νόμισμα · 2 όψεις'
+          : s.type === 'intro' ? 'Εισαγωγή'
+          : s.type === 'gallery' ? 'Εικόνες & Τεκμήρια'
+          : 'Σύνοψη';
+        return `
+          <button
+            type="button"
+            onclick="goToSlide(${deckIdx})"
+            class="w-full text-left p-3 rounded-xl border transition cursor-pointer ${
+              isCurrent
+                ? 'bg-[#26221b] border-[#d4af37] text-[#f4efe6]'
+                : 'bg-[#1b1916] hover:bg-[#221f1a] border-white/10 text-[#dfd7c8]'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+              <span class="font-bold text-[#d4af37]">Διαφάνεια ${deckIdx + 1} · ${kindLabel}</span>
+              <span class="text-[#c2b9aa]">${esc(s.dateRange)}</span>
+            </div>
+            <div class="text-xs font-semibold leading-snug">
+              ${esc(s.title)}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Κύρια απόδοση ενεργής διαφάνειας
+     */
+    function renderSlide() {
+      renderNavigationUI();
+      const entry = DECK[state.currentSlide];
+      const slide = entry.slide;
+      const displayNumber = state.currentSlide + 1;
+      const stage = document.getElementById('slideStage');
+
+      let inner;
+      if (entry.view === 'intro') {
+        inner = `<div class="intro-wrap">${renderIntroSlide(slide)}</div>`;
+      } else if (entry.view === 'summary') {
+        inner = `<div class="summary-wrap">${renderSummarySlide(slide)}</div>`;
+      } else if (entry.view === 'gallery') {
+        inner = `<div class="gallery-wrap">${renderGallerySlide(slide, displayNumber)}</div>`;
+      } else if (entry.view === 'coin-context') {
+        inner = renderCoinContextSlide(slide, displayNumber);
+      } else {
+        inner = renderCoinVisualSlide(slide, displayNumber);
+      }
+
+      stage.innerHTML = `<div class="slide-frame w-full">${inner}</div>`;
+    }
+
+    /**
+     * Χειρισμός Timeline Drawer
+     */
+    function openDrawer() {
+      document.getElementById('timelineDrawerOverlay').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('timelineDrawerOverlay').classList.add('hidden');
+    }
+
+    document.getElementById('btnOpenDrawer').addEventListener('click', openDrawer);
+    document.getElementById('btnTimelineDrawer').addEventListener('click', openDrawer);
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    // Πλοήγηση με κουμπιά
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (state.currentSlide > 0) goToSlide(state.currentSlide - 1);
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (state.currentSlide < DECK.length - 1) goToSlide(state.currentSlide + 1);
+    });
+
+    // Κλείσιμο Toast
+    document.getElementById('btnCloseToast').addEventListener('click', () => {
+      document.getElementById('toastNotice').classList.add('hidden');
+    });
+
+    // === Παρουσίαση (Presentation Mode 16:9) ===
+    window.prevSlide = function() {
+      if (state.currentSlide > 0) goToSlide(state.currentSlide - 1);
+    };
+    window.nextSlide = function() {
+      if (state.currentSlide < DECK.length - 1) goToSlide(state.currentSlide + 1);
+    };
+
+    function enterPresentation() {
+      document.body.classList.add('presentation-mode');
+      if (document.documentElement.requestFullscreen) {
+        const p = document.documentElement.requestFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      renderSlide();
+    }
+
+    function exitPresentation() {
+      document.body.classList.remove('presentation-mode');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+      renderSlide();
+    }
+
+    window.enterPresentation = enterPresentation;
+    window.exitPresentation = exitPresentation;
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (document.body.classList.contains('presentation-mode')) {
+        exitPresentation();
+      } else {
+        enterPresentation();
+      }
+    });
+
+    // Συγχρονισμός με native fullscreen (π.χ. πλήκτρο Esc)
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        document.body.classList.remove('presentation-mode');
+      } else {
+        document.body.classList.add('presentation-mode');
+      }
+      renderSlide();
+    });
+
+    // Πλοήγηση με πληκτρολόγιο
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      // Με ανοιχτό lightbox μόνο κλείσιμο — να μην αλλάζει διαφάνεια
+      if (isLightboxOpen()) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          closeLightbox();
+        }
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        closeDrawer();
+        if (document.body.classList.contains('presentation-mode')) {
+          exitPresentation();
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (document.body.classList.contains('presentation-mode')) {
+          exitPresentation();
+        } else {
+          enterPresentation();
+        }
+      } else if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (e.key === ' ') e.preventDefault();
+        if (state.currentSlide < DECK.length - 1) {
+          goToSlide(state.currentSlide + 1);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentSlide > 0) {
+          goToSlide(state.currentSlide - 1);
+        }
+      }
+    });
+
+    // Αρχική εκκίνηση
+    renderSlide();
+  </script>
+</body>
+</html>
